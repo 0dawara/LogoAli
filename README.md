@@ -43,6 +43,7 @@ Fonte oficial: [`Faz o L.docx`](Faz%20o%20L.docx) e [`Faz o L.pdf`](Faz%20o%20L.
 | [`05_requisitos_e_historias_de_usuario.md`](docs/05_requisitos_e_historias_de_usuario.md) | Seções 3 e 4 | Requisitos Funcionais (RF-01 a RF-08, sendo RF-08 pós-MVP), Requisitos Não-Funcionais (RNF-01 a RNF-05), regras de negócio e Histórias de Usuário com critérios BDD (*Given/When/Then*). | Equipe Completa (Jonathas, Levi e Thiago) |
 | [`06_arquitetura_e_modelo_de_dados.md`](docs/06_arquitetura_e_modelo_de_dados.md) | Seções 3 e 4 | Arquitetura da aplicação web, modelo lógico de dados (Prestador, Categoria, Serviço), mapa de telas, fluxo de navegação e diretrizes frontend (HTML5/CSS3/JS). | Equipe Completa (Jonathas, Levi e Thiago) |
 | [`07_plano_de_trabalho.md`](docs/07_plano_de_trabalho.md) | Seções 7 e 8 | Plano de trabalho com 10 componentes focados no desenvolvimento e em 4 contatos curtos com a comunidade, tarefas, responsáveis, datas (05/10 a 18/12/2026) e marcos de entrega. | Equipe Completa (Jonathas, Levi e Thiago) |
+| [`pitch.md`](docs/pitch/pitch.md) | — | Pitch de 5 min (slides Marp + roteiro nas notas) | Equipe Completa (Jonathas, Levi e Thiago) |
 
 ---
 
