@@ -28,8 +28,6 @@ Oi, somos Jonathas, Levi e eu, Thiago, da UNIFOR. Nosso projeto de extensão se 
 - **Camila**, 28 anos: recém-chegada ao bairro
 - Pergunta em grupos de WhatsApp e recebe indicações demoradas e desencontradas
 
-*Fonte: docs/04, §1 (personas)*
-
 <!--
 Fala: Thiago (~40s)
 Conheçam o Seu Raimundo. Ele tem 48 anos, é eletricista e encanador, com mais de 15 anos de ofício. Toda a renda dele vem de clientes antigos que passam seu telefone adiante. Quando essa indicação diminui, ficam semanas sem chamado. Agora pense na Camila: 28 anos, recém-chegada ao bairro. Quando precisa de um serviço, pergunta em grupos de WhatsApp e recebe indicações demoradas e desencontradas. Os dois se procuram, mas não se encontram. É exatamente essa distância que queremos encurtar.
@@ -43,8 +41,6 @@ Conheçam o Seu Raimundo. Ele tem 48 anos, é eletricista e encanador, com mais 
 - Clientes têm dificuldade de achar profissional **confiável e próximo**
 - Grupos e murais misturam assuntos: ofertas **se perdem no feed**
 - Pedido por algo **simples, integrado e gratuito**
-
-*Fonte: docs/03, §2 (escuta comunitária)*
 
 <!--
 Fala: Thiago (~30s)
@@ -63,8 +59,6 @@ Vitrine gratuita de serviços locais.
 
 Sem comissão. Sem mensalidade.
 
-*Fonte: docs/01, §4 (declaração de visão)*
-
 <!--
 Fala: Levi (~40s)
 A nossa resposta é o Faz o L: um site de catálogo e conexão comunitária de serviços locais. É uma vitrine simples, organizada e gratuita. O prestador cadastra o próprio serviço com categoria, descrição e bairro de atendimento. O cliente busca por categoria e pelo bairro, e chama no WhatsApp com um único clique. Tudo pelo celular, pensado para quem usa sobretudo o WhatsApp. Não cobramos comissão nem mensalidade, e não intermediamos pagamento. A ideia é ampliar a clientela de quem já trabalha no bairro e fortalecer a economia da própria vizinhança.
@@ -80,8 +74,6 @@ A nossa resposta é o Faz o L: um site de catálogo e conexão comunitária de s
 | Busca por categoria e localização | Rede social com feed aberto |
 | Contato direto com o prestador | Intermediador de pagamentos |
 
-*Fonte: docs/01, §3 (matriz de escopo)*
-
 <!--
 Fala: Levi (~25s)
 Para deixar claro o escopo: o Faz o L é uma vitrine gratuita, com busca por categoria e local, e contato direto entre prestador e cliente. Não é marketplace com taxa por contratação, não é rede social com feed aberto e não é intermediador de pagamento. Também não guardamos conversas: o contato segue direto no WhatsApp do profissional.
@@ -96,8 +88,6 @@ Para deixar claro o escopo: o Faz o L é uma vitrine gratuita, com busca por cat
 - **Contato:** link `wa.me` com mensagem pronta
 - **Custo direto:** zero (hospedagem gratuita, open-source)
 - **Em avaliação:** persistência compartilhada (Firebase ou Supabase)
-
-*Fonte: docs/06, §1 e docs/01, §5 (custos)*
 
 <!--
 Fala: Levi (~30s)
@@ -115,8 +105,6 @@ Tecnologicamente, o site é feito com HTML5 semântico, CSS3 mobile-first e Java
 | Cadastro | Tempo para o prestador cadastrar | < 3 min |
 | Contato | Cliques da Home até o WhatsApp | ≤ 3 |
 | Desempenho | Lighthouse (Performance e Acessibilidade) | ≥ 85 |
-
-*Fonte: docs/02, §4 (metas SMART)*
 
 <!--
 Fala: Jonathas (~40s)
@@ -137,8 +125,6 @@ Como medimos se deu certo? Cinco metas, cada uma com número, para não ficar no
 | 10/12 | Devolutiva à comunidade |
 
 **Risco principal:** resistência digital dos prestadores → cadastro presencial assistido.
-
-*Fonte: docs/01, §5 (linha do tempo) e docs/02, §5 (riscos)*
 
 <!--
 Fala: Jonathas (~45s)

@@ -1,6 +1,6 @@
 # Pitch de 5 minutos — Faz o L
 
-Deck Marp em [`pitch.md`](pitch.md). Roteiro de fala está nas notas do apresentador (comentário HTML de cada slide). Todos os números vêm de `docs/01`–`docs/04`, `docs/06`.
+Deck Marp em [`pitch.md`](pitch.md). Roteiro de fala está nas notas do apresentador (comentário HTML de cada slide).
 
 ## Divisão de fala e tempos
 
