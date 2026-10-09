@@ -1,0 +1,17 @@
+/* @theme faz-o-l-claro */
+@import 'gaia';
+section { font-size: 28px; background: #ffffff; color: #1f2933; }
+h1, h2 { color: #1b5e20; }
+h3 { color: #2e7d32; }
+strong { color: #0d3b12; }
+em { color: #52606d; }
+a { color: #1565c0; }
+section table { font-size: 22px; }
+section table thead th { background: #1b5e20; color: #ffffff; }
+section table tbody tr:nth-child(odd) td { background: #ffffff; color: #1f2933; border-color: #c8d3cc; }
+section table tbody tr:nth-child(even) td { background: #eef5ef; color: #1f2933; border-color: #c8d3cc; }
+code { background: #eef5ef; color: #0d3b12; }
+section.lead { background: #1b5e20; color: #ffffff; }
+section.lead h1, section.lead h2, section.lead h3, section.lead strong { color: #ffffff; }
+section::after { color: #52606d; }
+section.lead::after { color: #e8f5e9; }
