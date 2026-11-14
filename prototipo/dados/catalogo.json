@@ -1,0 +1,266 @@
+{
+  "categorias": [
+    {
+      "id": "eletrica",
+      "nome": "Eletricista",
+      "icone": "⚡",
+      "descricao": "Tomadas, chuveiros, ventiladores, disjuntores e instalações elétricas da casa."
+    },
+    {
+      "id": "hidraulica",
+      "nome": "Encanamento",
+      "icone": "🚰",
+      "descricao": "Vazamentos, torneiras, descargas, caixa d'água e desentupimento."
+    },
+    {
+      "id": "reformas",
+      "nome": "Reformas e marcenaria",
+      "icone": "🧱",
+      "descricao": "Pintura, reboco, piso, móveis sob medida e consertos em madeira."
+    },
+    {
+      "id": "refrigeracao",
+      "nome": "Refrigeração",
+      "icone": "❄️",
+      "descricao": "Instalação, limpeza e conserto de ar-condicionado."
+    },
+    {
+      "id": "limpeza",
+      "nome": "Faxina e diarista",
+      "icone": "🧹",
+      "descricao": "Faxina de casa e apartamento, limpeza pós-obra e passadoria."
+    },
+    {
+      "id": "beleza",
+      "nome": "Beleza",
+      "icone": "💅",
+      "descricao": "Manicure, cabelo, tranças e cuidados a domicílio."
+    },
+    {
+      "id": "costura",
+      "nome": "Costura",
+      "icone": "🧵",
+      "descricao": "Ajustes, consertos de roupa e peças sob medida."
+    },
+    {
+      "id": "alimentacao",
+      "nome": "Comida caseira",
+      "icone": "🍲",
+      "descricao": "Bolos, salgados, quentinhas e encomendas caseiras."
+    },
+    {
+      "id": "aulas",
+      "nome": "Aulas e reforço",
+      "icone": "📚",
+      "descricao": "Reforço escolar, preparação para provas e aulas particulares."
+    },
+    {
+      "id": "informatica",
+      "nome": "Informática",
+      "icone": "💻",
+      "descricao": "Formatação, manutenção de computador, impressora e Wi-Fi."
+    },
+    {
+      "id": "fretes",
+      "nome": "Fretes e mudanças",
+      "icone": "🚚",
+      "descricao": "Carretos, pequenas mudanças e transporte de materiais."
+    },
+    {
+      "id": "jardinagem",
+      "nome": "Jardinagem",
+      "icone": "🌱",
+      "descricao": "Corte de grama, poda, limpeza de quintal e plantio."
+    }
+  ],
+  "bairros": [
+    "Aldeota",
+    "Barra do Ceará",
+    "Benfica",
+    "Bom Jardim",
+    "Cambeba",
+    "Centro",
+    "Cidade dos Funcionários",
+    "Cocó",
+    "Edson Queiroz",
+    "Fátima",
+    "Jangurussu",
+    "José de Alencar",
+    "Lagoa Redonda",
+    "Meireles",
+    "Messejana",
+    "Montese",
+    "Papicu",
+    "Parangaba",
+    "Passaré",
+    "Serrinha",
+    "Varjota"
+  ],
+  "prestadores": [
+    { "id": "p1", "nome_completo": "Raimundo Ferreira", "nome_comercial": "Seu Raimundo", "cidade": "Fortaleza", "bairro_base": "Messejana", "whatsapp": "85900000101", "email": "" },
+    { "id": "p2", "nome_completo": "Francisca Lima", "nome_comercial": "Fran Costuras", "cidade": "Fortaleza", "bairro_base": "Montese", "whatsapp": "85900000102", "email": "" },
+    { "id": "p3", "nome_completo": "Antônio Sousa", "nome_comercial": "Toinho do Ar", "cidade": "Fortaleza", "bairro_base": "Parangaba", "whatsapp": "85900000103", "email": "" },
+    { "id": "p4", "nome_completo": "Maria das Graças Oliveira", "nome_comercial": "Bolos da Dona Graça", "cidade": "Fortaleza", "bairro_base": "Benfica", "whatsapp": "85900000104", "email": "" },
+    { "id": "p5", "nome_completo": "Lucas Andrade", "nome_comercial": "", "cidade": "Fortaleza", "bairro_base": "Edson Queiroz", "whatsapp": "85900000105", "email": "" },
+    { "id": "p6", "nome_completo": "Joana Ribeiro", "nome_comercial": "", "cidade": "Fortaleza", "bairro_base": "Barra do Ceará", "whatsapp": "85900000106", "email": "" },
+    { "id": "p7", "nome_completo": "José Wellington Costa", "nome_comercial": "Wellington Fretes", "cidade": "Fortaleza", "bairro_base": "Jangurussu", "whatsapp": "85900000107", "email": "" },
+    { "id": "p8", "nome_completo": "Ana Clara Mendes", "nome_comercial": "", "cidade": "Fortaleza", "bairro_base": "Papicu", "whatsapp": "85900000108", "email": "" },
+    { "id": "p9", "nome_completo": "Francisco Alves", "nome_comercial": "Marcenaria do Chico", "cidade": "Fortaleza", "bairro_base": "Bom Jardim", "whatsapp": "85900000109", "email": "" },
+    { "id": "p10", "nome_completo": "Yusleidy Hernández", "nome_comercial": "Yus Tranças", "cidade": "Fortaleza", "bairro_base": "Centro", "whatsapp": "85900000110", "email": "" },
+    { "id": "p11", "nome_completo": "Carlos Eduardo Pinheiro", "nome_comercial": "Cadu Reformas", "cidade": "Fortaleza", "bairro_base": "Cidade dos Funcionários", "whatsapp": "85900000111", "email": "" },
+    { "id": "p12", "nome_completo": "Maria do Socorro Silva", "nome_comercial": "Quentinhas da Socorro", "cidade": "Fortaleza", "bairro_base": "Fátima", "whatsapp": "85900000112", "email": "" },
+    { "id": "p13", "nome_completo": "Pedro Henrique Nogueira", "nome_comercial": "", "cidade": "Fortaleza", "bairro_base": "Cambeba", "whatsapp": "85900000113", "email": "" }
+  ],
+  "servicos": [
+    {
+      "id": "s1",
+      "prestador_id": "p1",
+      "categoria_id": "eletrica",
+      "titulo": "Instalação de tomadas, chuveiros e ventiladores",
+      "descricao": "Trabalho com elétrica residencial há mais de 15 anos. Instalo e troco tomadas, interruptores, chuveiros, ventiladores de teto e luminárias. Também resolvo disjuntor que fica desarmando. Levo o material se o cliente preferir.",
+      "regiao_atendimento": "Messejana, Cambeba, Lagoa Redonda, José de Alencar",
+      "data_criacao": "2026-10-21T09:00:00-03:00",
+      "status": "ATIVO"
+    },
+    {
+      "id": "s2",
+      "prestador_id": "p1",
+      "categoria_id": "hidraulica",
+      "titulo": "Conserto de vazamentos e troca de torneiras",
+      "descricao": "Conserto vazamento de pia, descarga e caixa d'água. Troco torneira, registro e sifão. Faço desentupimento simples.",
+      "regiao_atendimento": "Messejana, Cambeba, Lagoa Redonda",
+      "data_criacao": "2026-10-21T09:10:00-03:00",
+      "status": "ATIVO"
+    },
+    {
+      "id": "s3",
+      "prestador_id": "p2",
+      "categoria_id": "costura",
+      "titulo": "Ajustes de roupa e consertos em geral",
+      "descricao": "Faço bainha, troca de zíper, ajuste de cintura e conserto de rasgados. Também costuro farda escolar sob medida. Entrega em até 3 dias.",
+      "regiao_atendimento": "Montese, Serrinha, Parangaba, Fátima",
+      "data_criacao": "2026-10-23T14:00:00-03:00",
+      "status": "ATIVO"
+    },
+    {
+      "id": "s4",
+      "prestador_id": "p3",
+      "categoria_id": "refrigeracao",
+      "titulo": "Limpeza e instalação de ar-condicionado split",
+      "descricao": "Instalação, limpeza completa e recarga de gás de ar-condicionado split de 9 a 24 mil BTUs. Atendo casa e pequeno comércio. Faço visita para orçamento sem custo.",
+      "regiao_atendimento": "Parangaba, Montese, Serrinha, Passaré, Benfica",
+      "data_criacao": "2026-10-24T10:30:00-03:00",
+      "status": "ATIVO"
+    },
+    {
+      "id": "s5",
+      "prestador_id": "p4",
+      "categoria_id": "alimentacao",
+      "titulo": "Bolos caseiros para aniversário e encomendas",
+      "descricao": "Bolo de chocolate, prestígio, ninho com morango e bolo de rolo. Faço salgadinhos para festa a partir de 100 unidades. Encomendas com 2 dias de antecedência.",
+      "regiao_atendimento": "Benfica, Fátima, Centro, Montese",
+      "data_criacao": "2026-10-25T16:00:00-03:00",
+      "status": "ATIVO"
+    },
+    {
+      "id": "s6",
+      "prestador_id": "p5",
+      "categoria_id": "aulas",
+      "titulo": "Reforço de matemática e física",
+      "descricao": "Sou estudante de Engenharia na UNIFOR. Dou reforço de matemática e física para o fundamental e o médio, e ajudo na preparação para o ENEM. Aulas na casa do aluno ou on-line.",
+      "regiao_atendimento": "Edson Queiroz, Cocó, Cidade dos Funcionários, Papicu",
+      "data_criacao": "2026-10-26T19:00:00-03:00",
+      "status": "ATIVO"
+    },
+    {
+      "id": "s7",
+      "prestador_id": "p5",
+      "categoria_id": "informatica",
+      "titulo": "Formatação e manutenção de computadores",
+      "descricao": "Formato notebook e computador, instalo programas, faço backup de fotos e configuro impressora e Wi-Fi. Busco e entrego no bairro.",
+      "regiao_atendimento": "Edson Queiroz, Cocó, Cidade dos Funcionários",
+      "data_criacao": "2026-10-26T19:20:00-03:00",
+      "status": "ATIVO"
+    },
+    {
+      "id": "s8",
+      "prestador_id": "p6",
+      "categoria_id": "limpeza",
+      "titulo": "Faxina residencial e passadoria",
+      "descricao": "Faxina completa de casa e apartamento, limpeza pós-obra e passadoria. Diária ou por hora. Tenho referência das famílias onde trabalho.",
+      "regiao_atendimento": "Barra do Ceará, Centro, Aldeota, Meireles",
+      "data_criacao": "2026-10-28T08:00:00-03:00",
+      "status": "ATIVO"
+    },
+    {
+      "id": "s9",
+      "prestador_id": "p7",
+      "categoria_id": "fretes",
+      "titulo": "Pequenas mudanças e fretes com caminhonete",
+      "descricao": "Carreto de móveis, eletrodomésticos e material de construção com caminhonete fechada. Ajudo a carregar. Atendo também fim de semana.",
+      "regiao_atendimento": "Jangurussu, Passaré, Messejana, Parangaba",
+      "data_criacao": "2026-10-29T07:30:00-03:00",
+      "status": "ATIVO"
+    },
+    {
+      "id": "s10",
+      "prestador_id": "p8",
+      "categoria_id": "beleza",
+      "titulo": "Manicure e pedicure a domicílio",
+      "descricao": "Mão e pé, esmaltação em gel e alongamento de unhas. Vou até você com todo o material esterilizado.",
+      "regiao_atendimento": "Papicu, Varjota, Aldeota, Meireles, Cocó",
+      "data_criacao": "2026-11-02T11:00:00-03:00",
+      "status": "ATIVO"
+    },
+    {
+      "id": "s11",
+      "prestador_id": "p9",
+      "categoria_id": "reformas",
+      "titulo": "Móveis sob medida e consertos em madeira",
+      "descricao": "Faço armário, prateleira e balcão sob medida. Conserto porta empenada, gaveta e cama. Marceneiro há 20 anos.",
+      "regiao_atendimento": "Bom Jardim, Parangaba, Montese, Serrinha",
+      "data_criacao": "2026-11-03T15:00:00-03:00",
+      "status": "ATIVO"
+    },
+    {
+      "id": "s12",
+      "prestador_id": "p10",
+      "categoria_id": "beleza",
+      "titulo": "Tranças box braids e nagô",
+      "descricao": "Faço box braids, nagô, twist e tranças infantis. Atendo em casa ou no seu endereço. Hablo español también.",
+      "regiao_atendimento": "Centro, Benfica, Fátima, Aldeota",
+      "data_criacao": "2026-11-04T13:00:00-03:00",
+      "status": "ATIVO"
+    },
+    {
+      "id": "s13",
+      "prestador_id": "p11",
+      "categoria_id": "reformas",
+      "titulo": "Pintura, reboco e assentamento de piso",
+      "descricao": "Pintura interna e externa, massa corrida, reboco e assentamento de piso e revestimento. Faço orçamento no local.",
+      "regiao_atendimento": "Cidade dos Funcionários, Cambeba, Edson Queiroz, Messejana",
+      "data_criacao": "2026-11-05T09:00:00-03:00",
+      "status": "ATIVO"
+    },
+    {
+      "id": "s14",
+      "prestador_id": "p12",
+      "categoria_id": "alimentacao",
+      "titulo": "Quentinhas caseiras no almoço",
+      "descricao": "Quentinha com arroz, feijão, salada e mistura do dia, de segunda a sábado. Peça até as 10h para entregar no almoço.",
+      "regiao_atendimento": "Fátima, Benfica, Centro, Serrinha",
+      "data_criacao": "2026-11-06T08:00:00-03:00",
+      "status": "ATIVO"
+    },
+    {
+      "id": "s15",
+      "prestador_id": "p13",
+      "categoria_id": "jardinagem",
+      "titulo": "Corte de grama e poda de plantas",
+      "descricao": "Corte de grama, poda de árvores pequenas e cerca viva, limpeza de quintal e plantio. Levo as ferramentas e recolho o resto da poda.",
+      "regiao_atendimento": "Cambeba, Messejana, Lagoa Redonda, Edson Queiroz",
+      "data_criacao": "2026-11-09T07:00:00-03:00",
+      "status": "ATIVO"
+    }
+  ]
+}
