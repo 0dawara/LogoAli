@@ -47,9 +47,44 @@ Fonte oficial: [`Faz o L.docx`](Faz%20o%20L.docx) e [`Faz o L.pdf`](Faz%20o%20L.
 
 ---
 
+## 💻 Protótipo Web (`prototipo/`)
+
+Protótipo navegável das três telas definidas em [`docs/06_arquitetura_e_modelo_de_dados.md`](docs/06_arquitetura_e_modelo_de_dados.md), construído em HTML5, CSS3 e JavaScript puro (RNF-04), sem dependências externas. Os cadastros criados no formulário são persistidos localmente via `localStorage` e a interface utiliza a fonte variável Archivo (SIL OFL).
+
+### Como executar
+
+- **Terminal:** `cd prototipo && python3 -m http.server 8000` e acesse <http://localhost:8000>
+- **VS Code:** clique com o botão direito em `prototipo/index.html` e escolha **Open with Live Server**
+
+### Telas e rotas
+
+| Rota | Tela | Requisitos |
+| :--- | :--- | :--- |
+| `#inicio` (ou sem hash) | Home e catálogo: busca por texto, chips de categoria, filtro por bairro, cards com botão de WhatsApp | RF-04, RF-05, US-02 |
+| `#servico-<id>` | Detalhe: descrição, bairros atendidos, WhatsApp, ligar e copiar link do anúncio | RF-06, RF-07, US-03 |
+| `#anunciar` | Cadastro em uma página, com prévia ao vivo do card, máscara de telefone, validação e aviso de LGPD | RF-01, RF-02, RF-03, RNF-05, US-01 |
+
+Para detalhes de arquitetura local, dados de exemplo e decisões do protótipo, consulte [`prototipo/README.md`](prototipo/README.md).
+
+---
+
+## 📁 Estrutura do Repositório
+
+```text
+.
+├── Faz o L.docx             # Documento original do projeto (Dreamshaper)
+├── Faz o L.pdf              # Versão em PDF do documento original
+├── docs/                    # Documentação técnica e de produto (01 a 07)
+│   └── pitch/               # Slides Marp, temas e exportações (PDF/PPTX)
+├── prototipo/               # Protótipo web responsivo (HTML, CSS e JS puro)
+└── README.md                # Visão geral e guia do repositório
+```
+
+---
+
 ## 🎯 Metas de Execução
 
 1. **Documentação e Discovery:** Especificação completa de requisitos e alinhamento comunitário.
-2. **Protótipo e Feedback:** Wireframes validados com a comunidade antes da codificação.
+2. **Protótipo e Feedback:** Wireframes validados com a comunidade antes da codificação — protótipo navegável disponível em `prototipo/`.
 3. **Desenvolvimento Web:** Construção da aplicação em HTML5 semântico, CSS3 responsivo e JavaScript interativo.
 4. **Validação em Campo:** Teste com prestadores autônomos locais, medição do impacto comunitário (meta: 100 pessoas) e devolutiva com apresentação do site publicado.
