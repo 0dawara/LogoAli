@@ -145,7 +145,7 @@ export function renderCadastro(prestadorId) {
   });
 
   atualizarPrevia(form, existente);
-  return existente ? "Cadastrar outro serviço | Faz o L" : "Cadastrar meu serviço | Faz o L";
+  return existente ? "Cadastrar outro serviço | Logo Ali" : "Cadastrar meu serviço | Logo Ali";
 }
 
 function campo(nome, rotulo, controle, dica) {

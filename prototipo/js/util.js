@@ -19,7 +19,7 @@ export const telefoneValido = (t) => /^[1-9]{2}9\d{8}$/.test(soDigitos(t));
 
 export function linkWhatsApp(servico, prestador) {
   const msg = encodeURIComponent(
-    `Olá! Vi seu anúncio "${servico.titulo}" no Faz o L e gostaria de solicitar um orçamento.`
+    `Olá! Vi seu anúncio "${servico.titulo}" no Logo Ali e gostaria de solicitar um orçamento.`
   );
   return `https://wa.me/55${soDigitos(prestador.whatsapp)}?text=${msg}`;
 }

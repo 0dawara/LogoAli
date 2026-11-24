@@ -54,7 +54,7 @@ export function renderDetalhe(id) {
           <a class="btn btn-linha" href="tel:+55${soDigitos(p.whatsapp)}">${ICONE.telefone} Ligar ${esc(formatarTelefone(p.whatsapp))}</a>
           ${p.email ? `<a class="btn btn-linha" href="mailto:${esc(p.email)}">Enviar e-mail</a>` : ""}
           <button class="btn btn-linha" type="button" id="copiar">${ICONE.link} Copiar link do anúncio</button>
-          <p class="nota">Valor e prazo você combina direto com ${esc(primeiroNome(p))}. O Faz o L não cobra nada de ninguém.</p>
+          <p class="nota">Valor e prazo você combina direto com ${esc(primeiroNome(p))}. O Logo Ali não cobra nada de ninguém.</p>
           <p class="nota">Anunciado em ${dataLegivel(s.data_criacao)}.</p>
         </aside>
       </div>
@@ -80,7 +80,7 @@ export function renderDetalhe(id) {
     }
   });
 
-  return `${s.titulo} | Faz o L`;
+  return `${s.titulo} | Logo Ali`;
 }
 
 export function renderNaoEncontrado() {
@@ -94,5 +94,5 @@ export function renderNaoEncontrado() {
         <div class="acoes"><a class="btn btn-sol" href="#inicio">Ver todos os serviços</a></div>
       </div>
     </div>`;
-  return "Anúncio não encontrado | Faz o L";
+  return "Anúncio não encontrado | Logo Ali";
 }

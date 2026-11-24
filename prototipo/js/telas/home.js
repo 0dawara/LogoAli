@@ -74,7 +74,7 @@ export function renderHome() {
   document.getElementById("limpar").addEventListener("click", limparFiltros);
 
   renderResultados();
-  return "Faz o L | Serviços do seu bairro";
+  return "Logo Ali | Serviços do seu bairro";
 }
 
 function limparFiltros() {
@@ -133,7 +133,7 @@ function renderResultados() {
     alvo.innerHTML = `
       <div class="vazio">
         <h3>Ninguém anunciou isso ${filtros.bairro ? "nesse bairro" : "ainda"}</h3>
-        <p>Tente outro bairro ou outra palavra. Se você conhece alguém que faz esse serviço, mostre o Faz o L pra essa pessoa: anunciar é grátis.</p>
+        <p>Tente outro bairro ou outra palavra. Se você conhece alguém que faz esse serviço, mostre o Logo Ali pra essa pessoa: anunciar é grátis.</p>
         <div class="acoes">
           <button class="btn btn-linha" type="button" id="vazio-limpar">Ver todos os serviços</button>
           <a class="btn btn-sol" href="#anunciar">Cadastrar um serviço</a>

@@ -1,5 +1,5 @@
 /*
- * Faz o L — protótipo (JavaScript puro, ES modules)
+ * Logo Ali — protótipo (JavaScript puro, ES modules)
  * Rotas por hash:
  *   (sem hash)            Home e catálogo (RF-04, RF-05)
  *   #servico-<id>         Detalhe do serviço (RF-06, RF-07)

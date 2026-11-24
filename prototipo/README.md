@@ -1,4 +1,4 @@
-# Protótipo web responsivo: Faz o L
+# Protótipo web responsivo: Logo Ali
 
 Protótipo navegável das três telas definidas em [`docs/06`](../docs/06_arquitetura_e_modelo_de_dados.md), feito só com HTML5, CSS3 e JavaScript puro (RNF-04), sem bibliotecas.
 
@@ -35,7 +35,7 @@ prototipo/
 ## Decisões do protótipo
 
 - **Dados:** 15 serviços e 13 prestadores fictícios de bairros de Fortaleza, em 12 categorias. Os números de WhatsApp são fictícios (`85 9 0000-01xx`).
-- **Persistência:** o cadastro é salvo no `localStorage` (chave `fazol:cadastros:v1`) e aparece no catálogo **só no navegador de quem cadastrou**. A página do anúncio avisa isso. É a limitação da opção (a) da decisão pendente em `docs/07` §6. Para limpar, rode `localStorage.removeItem("fazol:cadastros:v1")` no console.
+- **Persistência:** o cadastro é salvo no `localStorage` (chave `logoali:cadastros:v1`) e aparece no catálogo **só no navegador de quem cadastrou**. A página do anúncio avisa isso. É a limitação da opção (a) da decisão pendente em `docs/07` §6. Cadastros feitos antes da troca de nome (chave `fazol:cadastros:v1`) são migrados sozinhos na primeira visita. Para limpar, rode `localStorage.removeItem("logoali:cadastros:v1")` no console.
 - **Filtro por bairro:** considera o bairro base do prestador **e** os bairros da região de atendimento.
 - **Validação (RN-02, RN-03):** WhatsApp com DDD + 9 dígitos começando com 9. A mensagem de erro é a do cenário BDD da US-01.
 - **Acessibilidade (RNF-03):** alvos de toque de 48px, rótulos em todos os campos, erros ligados por `aria-describedby`, contagem de resultados em `aria-live`, foco visível, link "Pular para o conteúdo" e respeito a `prefers-reduced-motion`.

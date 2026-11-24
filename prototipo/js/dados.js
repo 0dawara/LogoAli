@@ -1,11 +1,23 @@
 import { novoId } from "./util.js";
 
-const CHAVE_LOCAL = "fazol:cadastros:v1";
+const CHAVE_LOCAL = "logoali:cadastros:v1";
+const CHAVE_ANTIGA = "fazol:cadastros:v1"; // nome anterior do projeto (Faz o L)
 
 let catalogo = { categorias: [], bairros: [], prestadores: [], servicos: [] };
 let local = { prestadores: [], servicos: [] };
 
+// Leva para a chave nova os cadastros feitos antes da troca de nome.
+function migrarChaveAntiga() {
+  try {
+    const antigo = localStorage.getItem(CHAVE_ANTIGA);
+    if (antigo === null) return;
+    if (localStorage.getItem(CHAVE_LOCAL) === null) localStorage.setItem(CHAVE_LOCAL, antigo);
+    localStorage.removeItem(CHAVE_ANTIGA);
+  } catch (e) { /* armazenamento indisponível: nada a migrar */ }
+}
+
 function lerLocal() {
+  migrarChaveAntiga();
   try {
     const bruto = localStorage.getItem(CHAVE_LOCAL);
     const dados = bruto ? JSON.parse(bruto) : null;
