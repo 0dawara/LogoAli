@@ -1,4 +1,4 @@
-# 03 — Público-Alvo e Análise de Necessidades: Faz o L
+# 03 — Público-Alvo e Análise de Necessidades: Logo Ali
 
 > **Equipe do Projeto:** Jonathas Dantas Limeira, Levi Aguiar de Castro Ferreira, Thiago Leal Menezes  
 > **Base no Documento:** Seção 5 (*Comunidade: público-alvo*) e Seção 6 (*Análises das necessidades*) do `Faz o L.docx` / `Faz o L.pdf`  
@@ -8,7 +8,7 @@
 
 ## 1. Caracterização da Comunidade e Público-Alvo
 
-O público-alvo do projeto **Faz o L** é composto por pequenos prestadores de serviços, trabalhadores autônomos e profissionais de diferentes áreas que desejam divulgar seus serviços, além de pessoas da comunidade que procuram profissionais para atender às suas necessidades diárias.
+O público-alvo do projeto **Logo Ali** é composto por pequenos prestadores de serviços, trabalhadores autônomos e profissionais de diferentes áreas que desejam divulgar seus serviços, além de pessoas da comunidade que procuram profissionais para atender às suas necessidades diárias.
 
 A plataforma busca facilitar essa conexão, ampliar a visibilidade dos prestadores de serviços e contribuir para a geração de oportunidades de trabalho e renda no território comunitário.
 

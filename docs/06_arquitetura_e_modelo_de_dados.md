@@ -1,4 +1,4 @@
-# 06 — Arquitetura e Modelo de Dados: Faz o L
+# 06 — Arquitetura e Modelo de Dados: Logo Ali
 
 > **Equipe do Projeto:** Jonathas Dantas Limeira, Levi Aguiar de Castro Ferreira, Thiago Leal Menezes  
 > **Base no Documento:** Seção 3 (*Definição do Projeto*) e Seção 4 (*Objetivos Específicos*) do `Faz o L.docx` / `Faz o L.pdf`  
@@ -8,7 +8,7 @@
 
 ## 1. Visão Geral da Arquitetura Web
 
-A aplicação **Faz o L** adota uma arquitetura web leve e desacoplada, orientada a padrões abertos e de fácil execução no navegador do usuário:
+A aplicação **Logo Ali** adota uma arquitetura web leve e desacoplada, orientada a padrões abertos e de fácil execução no navegador do usuário:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -124,7 +124,7 @@ O usuário navega através de três telas/visões essenciais:
 ```
 
 1. **Tela 1 — Página Inicial / Catálogo:**
-   - Cabeçalho com identidade visual do **Faz o L** e botão de ação para "Cadastrar meu Serviço".
+   - Cabeçalho com identidade visual do **Logo Ali** e botão de ação para "Cadastrar meu Serviço".
    - Barra de pesquisa textual imediata combinada com filtros rápidos por categoria (chips selecionáveis) e seletor de bairro.
    - Grade responsiva de cards apresentando o título, bairro, categoria e botão de ação direta.
    - Meta: da Home até o WhatsApp em no máximo 3 cliques.
@@ -145,6 +145,6 @@ O usuário navega através de três telas/visões essenciais:
   - Carregamento assíncrono dos dados e escutas de eventos (`input`, `change`, `click`) para filtragem instantânea sem recarregar a página.
   - Formatação da URL de contato:
     ```javascript
-    const mensagem = encodeURIComponent(`Olá! Vi seu anúncio "${servico.titulo}" no Faz o L e gostaria de solicitar um orçamento.`);
+    const mensagem = encodeURIComponent(`Olá! Vi seu anúncio "${servico.titulo}" no Logo Ali e gostaria de solicitar um orçamento.`);
     const linkWhatsApp = `https://wa.me/55${prestador.whatsapp}?text=${mensagem}`;
     ```

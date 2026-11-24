@@ -1,4 +1,4 @@
-# 04 — Personas, Mapas de Empatia e Jobs To Be Done (JTBD): Faz o L
+# 04 — Personas, Mapas de Empatia e Jobs To Be Done (JTBD): Logo Ali
 
 > **Equipe do Projeto:** Jonathas Dantas Limeira, Levi Aguiar de Castro Ferreira, Thiago Leal Menezes  
 > **Base no Documento:** Desdobramento de Discovery das Seções 5 e 6 do `Faz o L.docx` / `Faz o L.pdf`  

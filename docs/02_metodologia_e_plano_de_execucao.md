@@ -1,4 +1,4 @@
-# 02 — Metodologia e Plano de Execução: Faz o L
+# 02 — Metodologia e Plano de Execução: Logo Ali
 
 > **Equipe do Projeto:** Jonathas Dantas Limeira, Levi Aguiar de Castro Ferreira, Thiago Leal Menezes  
 > **Base no Documento:** Seção 4 (*Objetivos e Resultados Esperados*) e Seção 7 (*Metodologia*) do `Faz o L.docx` / `Faz o L.pdf`  
@@ -8,7 +8,7 @@
 
 ## 1. Abordagem Metodológica Geral
 
-A metodologia do projeto **Faz o L** articula os princípios da **Extensão Universitária** (interação dialógica com a sociedade, impacto na formação do estudante e transformação social) com as boas práticas da **Engenharia de Software Ágil**, assegurando que a plataforma atenda com precisão às necessidades concretas da comunidade.
+A metodologia do projeto **Logo Ali** articula os princípios da **Extensão Universitária** (interação dialógica com a sociedade, impacto na formação do estudante e transformação social) com as boas práticas da **Engenharia de Software Ágil**, assegurando que a plataforma atenda com precisão às necessidades concretas da comunidade.
 
 Metodologia ágil e participativa, com foco em entregar um site funcional validado pela comunidade.
 

@@ -1,4 +1,4 @@
-# 01 — Visão, Escopo e Project Model Canvas (PM Canvas): Faz o L
+# 01 — Visão, Escopo e Project Model Canvas (PM Canvas): Logo Ali
 
 > **Equipe do Projeto:** Jonathas Dantas Limeira, Levi Aguiar de Castro Ferreira, Thiago Leal Menezes  
 > **Base no Documento:** Seção 1 (*Projeto de Extensão*), Seção 3 (*Definição do Projeto*) e Seção 4 (*Objetivos*) do `Faz o L.docx` / `Faz o L.pdf`  
@@ -8,7 +8,8 @@
 
 ## 1. Identificação do Projeto
 
-* **Nome do Projeto:** Faz o L
+* **Nome do Projeto:** Logo Ali
+* **Nome anterior:** Faz o L (nome com que o projeto foi cadastrado no Dreamshaper; os arquivos `Faz o L.docx` e `Faz o L.pdf` mantêm esse nome)
 * **Tipo:** Atividade de Extensão Presencial — Semestre 2026.2
 * **Instituição:** Universidade de Fortaleza (UNIFOR)
 * **Plataforma Integradora:** Dreamshaper
@@ -42,7 +43,7 @@ A plataforma permitirá que cada usuário cadastre e divulgue seu próprio traba
 
 > **Para** trabalhadores autônomos, pequenos prestadores de serviços e membros da comunidade local,  
 > **Que** enfrentam dificuldades para divulgar seu trabalho além do boca a boca ou sofrem para encontrar serviços confiáveis e próximos,  
-> **O** **Faz o L**  
+> **O** **Logo Ali**  
 > **É um** site de catálogo e conexão comunitária de serviços locais,  
 > **Que** reúne profissionais em uma vitrine simples, organizada e gratuita, com busca por categoria e contato imediato sem taxas de intermediação,  
 > **Diferente de** plataformas comerciais fechadas que cobram comissões por serviço ou grupos dispersos de redes sociais,  

@@ -1,4 +1,4 @@
-# 07 — Plano de Trabalho: Faz o L
+# 07 — Plano de Trabalho: Logo Ali
 
 > **Equipe do Projeto:** Jonathas Dantas Limeira, Levi Aguiar de Castro Ferreira, Thiago Leal Menezes
 > **Base no Documento:** Seção 7 (*Metodologia*), Seção 8 (*Planejamento do Projeto*) e Seção 5 (*Comunidade*) do `Faz o L.docx` / `Faz o L.pdf`, com a metodologia de [`02_metodologia_e_plano_de_execucao.md`](02_metodologia_e_plano_de_execucao.md)

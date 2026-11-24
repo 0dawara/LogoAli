@@ -1,4 +1,4 @@
-# Faz o L — Plataforma de Divulgação e Conexão de Serviços Locais
+# Logo Ali — Plataforma de Divulgação e Conexão de Serviços Locais
 
 > **UNIFOR — Universidade de Fortaleza**  
 > **Atividade de Extensão Presencial — 2026.2 (Plataforma Dreamshaper)**  
@@ -8,7 +8,7 @@
 
 ## 📋 Visão Geral
 
-O **Faz o L** é uma plataforma web desenvolvida para conectar prestadores de serviços autônomos e pequenos profissionais locais a pessoas da comunidade que necessitam contratá-los. 
+O **Logo Ali** é uma plataforma web desenvolvida para conectar prestadores de serviços autônomos e pequenos profissionais locais a pessoas da comunidade que necessitam contratá-los. 
 
 O projeto surge da constatação prática de que muitos trabalhadores informais dependem exclusivamente do "boca a boca" ou de postagens dispersas em redes sociais para conseguir clientes, enquanto os consumidores enfrentam dificuldades para encontrar profissionais próximos, confiáveis e com informações claras de contato.
 
@@ -20,7 +20,7 @@ A plataforma atua diretamente nos **Objetivos de Desenvolvimento Sustentável (O
 
 ## 👥 Equipe do Projeto e Responsabilidade Compartilhada
 
-Todos os 3 integrantes do projeto são conjuntamente responsáveis pelo planejamento, pela documentação e pelo desenvolvimento integral da plataforma **Faz o L**:
+Todos os 3 integrantes do projeto são conjuntamente responsáveis pelo planejamento, pela documentação e pelo desenvolvimento integral da plataforma **Logo Ali**:
 
 | Integrante | Matrícula / E-mail Dreamshaper | Responsabilidade no Projeto |
 | :--- | :--- | :--- |
@@ -32,7 +32,7 @@ Todos os 3 integrantes do projeto são conjuntamente responsáveis pelo planejam
 
 ## 🗂️ Estrutura da Documentação (`docs/`)
 
-Fonte oficial: [`Faz o L.docx`](Faz%20o%20L.docx) e [`Faz o L.pdf`](Faz%20o%20L.pdf) (projeto cadastrado no Dreamshaper).
+Fonte oficial: [`Faz o L.docx`](Faz%20o%20L.docx) e [`Faz o L.pdf`](Faz%20o%20L.pdf) (projeto cadastrado no Dreamshaper com o nome original, *Faz o L*; os arquivos mantêm esse nome).
 
 | Arquivo | Seção Base no Documento | Conteúdo Central | Responsáveis |
 | :--- | :--- | :--- | :--- |

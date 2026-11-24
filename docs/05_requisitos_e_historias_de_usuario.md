@@ -1,4 +1,4 @@
-# 05 — Requisitos e Histórias de Usuário: Faz o L
+# 05 — Requisitos e Histórias de Usuário: Logo Ali
 
 > **Equipe do Projeto:** Jonathas Dantas Limeira, Levi Aguiar de Castro Ferreira, Thiago Leal Menezes  
 > **Base no Documento:** Seção 3 (*Definição do Projeto*) e Seção 4 (*Objetivos Específicos*) do `Faz o L.docx` / `Faz o L.pdf`  
@@ -8,7 +8,7 @@
 
 ## 1. Escopo Funcional e Fundamentação
 
-Os requisitos da aplicação web **Faz o L** decorrem diretamente dos objetivos específicos estabelecidos na Seção 4 do documento oficial:
+Os requisitos da aplicação web **Logo Ali** decorrem diretamente dos objetivos específicos estabelecidos na Seção 4 do documento oficial:
 * Permitir cadastro autônomo com descrição, categoria, localização e formas de contato;
 * Facilitar a busca por profissionais de acordo com tipo de serviço e localização;
 * Garantir interface simples, organizada e intuitiva com contato direto;
@@ -78,7 +78,7 @@ Os requisitos da aplicação web **Faz o L** decorrem diretamente dos objetivos 
 > **Para** encontrar alguém disponível perto da minha residência.
 
 * **Cenário: Aplicação de filtros combinados**
-  * **Dado** que estou navegando na página inicial do Faz o L,
+  * **Dado** que estou navegando na página inicial do Logo Ali,
   * **Quando** seleciono a categoria "Eletricista" e seleciono o bairro "Messejana",
   * **Então** a listagem atualiza dinamicamente exibindo apenas os prestadores de elétrica que atendem no bairro selecionado.
 
@@ -92,4 +92,4 @@ Os requisitos da aplicação web **Faz o L** decorrem diretamente dos objetivos 
 * **Cenário: Acionamento do botão de contato**
   * **Dado** que estou visualizando o card de um serviço no catálogo,
   * **Quando** clico em "Falar no WhatsApp",
-  * **Então** uma nova aba é aberta direcionando para o link `https://wa.me/55...` com a mensagem pré-formatada: *"Olá! Vi seu anúncio "\<título do serviço\>" no Faz o L e gostaria de solicitar um orçamento."*
+  * **Então** uma nova aba é aberta direcionando para o link `https://wa.me/55...` com a mensagem pré-formatada: *"Olá! Vi seu anúncio "\<título do serviço\>" no Logo Ali e gostaria de solicitar um orçamento."*
