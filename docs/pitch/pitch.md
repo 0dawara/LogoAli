@@ -6,7 +6,7 @@ lang: pt-BR
 
 <!-- _class: lead -->
 
-# Faz o L
+# Logo Ali
 
 ### Seu bairro tem talento. A gente conecta.
 
@@ -15,8 +15,8 @@ UNIFOR · Extensão 2026.2 · ODS 8 e 17
 Jonathas Dantas Limeira · Levi Aguiar de Castro Ferreira · Thiago Leal Menezes
 
 <!--
-Fala: Thiago (~15s)
-Oi, somos Jonathas, Levi e eu, Thiago, da UNIFOR. Nosso projeto de extensão se chama Faz o L. Em cinco minutos, vamos mostrar como o talento do nosso bairro pode ser encontrado por quem precisa dele.
+Fala: Thiago (~20s)
+Oi, somos Jonathas, Levi e eu, Thiago, da UNIFOR. Nosso projeto de extensão se chama Logo Ali, porque o profissional que você procura muitas vezes está logo ali, na sua rua. Em cinco minutos, vamos mostrar como o talento do nosso bairro pode ser encontrado por quem precisa dele.
 -->
 
 ---
@@ -49,7 +49,7 @@ Essas histórias apareceram nas conversas que tivemos com prestadores e com pess
 
 ---
 
-# A solução: Faz o L
+# A solução: Logo Ali
 
 Vitrine gratuita de serviços locais.
 
@@ -61,7 +61,7 @@ Sem comissão. Sem mensalidade.
 
 <!--
 Fala: Levi (~40s)
-A nossa resposta é o Faz o L: um site de catálogo e conexão comunitária de serviços locais. É uma vitrine simples, organizada e gratuita. O prestador cadastra o próprio serviço com categoria, descrição e bairro de atendimento. O cliente busca por categoria e pelo bairro, e chama no WhatsApp com um único clique. Tudo pelo celular, pensado para quem usa sobretudo o WhatsApp. Não cobramos comissão nem mensalidade, e não intermediamos pagamento. A ideia é ampliar a clientela de quem já trabalha no bairro e fortalecer a economia da própria vizinhança.
+A nossa resposta é o Logo Ali: um site de catálogo e conexão comunitária de serviços locais. É uma vitrine simples, organizada e gratuita. O prestador cadastra o próprio serviço com categoria, descrição e bairro de atendimento. O cliente busca por categoria e pelo bairro, e chama no WhatsApp com um único clique. Tudo pelo celular, pensado para quem usa sobretudo o WhatsApp. Não cobramos comissão nem mensalidade, e não intermediamos pagamento. A ideia é ampliar a clientela de quem já trabalha no bairro e fortalecer a economia da própria vizinhança.
 -->
 
 ---
@@ -76,7 +76,7 @@ A nossa resposta é o Faz o L: um site de catálogo e conexão comunitária de s
 
 <!--
 Fala: Levi (~25s)
-Para deixar claro o escopo: o Faz o L é uma vitrine gratuita, com busca por categoria e local, e contato direto entre prestador e cliente. Não é marketplace com taxa por contratação, não é rede social com feed aberto e não é intermediador de pagamento. Também não guardamos conversas: o contato segue direto no WhatsApp do profissional.
+Para deixar claro o escopo: o Logo Ali é uma vitrine gratuita, com busca por categoria e local, e contato direto entre prestador e cliente. Não é marketplace com taxa por contratação, não é rede social com feed aberto e não é intermediador de pagamento. Também não guardamos conversas: o contato segue direto no WhatsApp do profissional.
 -->
 
 ---
@@ -135,7 +135,7 @@ O caminho está dividido em entregas. Até 30 de outubro, validamos o protótipo
 
 <!-- _class: lead -->
 
-# Faz o L
+# Logo Ali
 
 ### Trabalho digno começa com ser encontrado.
 
@@ -145,5 +145,5 @@ Conhece um prestador do bairro? Indique para o cadastro.
 
 <!--
 Fala: Jonathas (~25s)
-Faz o L parte de uma ideia simples: trabalho digno começa com ser encontrado. Se vocês conhecem um prestador do bairro que vive só de indicação, convidem essa pessoa para o cadastro. Indicar leva um minuto e pode mudar a semana de alguém. Muito obrigado! Agora estamos abertos a perguntas.
+O Logo Ali parte de uma ideia simples: trabalho digno começa com ser encontrado. Se vocês conhecem um prestador do bairro que vive só de indicação, convidem essa pessoa para o cadastro. Indicar leva um minuto e pode mudar a semana de alguém. Muito obrigado! Agora estamos abertos a perguntas.
 -->
