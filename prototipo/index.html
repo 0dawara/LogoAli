@@ -2,13 +2,20 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Logo Ali: encontre prestadores de serviço do seu bairro e fale direto no WhatsApp, sem taxa.">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0D3B12">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A120C">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Logo Ali: encontre quem faz o serviço no seu bairro e fale direto no WhatsApp, sem taxa.">
+  <meta name="theme-color" content="#F5F5F5">
   <title>Logo Ali | Serviços do seu bairro</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fontes/archivo-variavel.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Aplica o tema escolhido no botão antes de pintar a tela (sem piscar). -->
+  <script>
+    try {
+      var t = localStorage.getItem("logoali:tema");
+      if (t === "claro" || t === "escuro") document.documentElement.dataset.tema = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/cores.css">
   <link rel="stylesheet" href="css/estilos.css">
   <script type="module" src="js/app.js"></script>
 </head>
@@ -16,30 +23,37 @@
   <a class="pular" href="#app">Pular para o conteúdo</a>
 
   <header class="topo">
-    <div class="topo-in">
+    <div class="container topo-in">
       <a class="marca" href="#inicio" aria-label="Logo Ali, página inicial">
         <span class="marca-l" aria-hidden="true">L</span>
         <span class="marca-nome">Logo Ali</span>
       </a>
-      <nav aria-label="Principal">
-        <a class="btn btn-sol" id="cta-cadastrar" href="#anunciar">
-          <span class="so-largo">Cadastrar meu serviço</span>
-          <span class="so-estreito">Cadastrar</span>
-        </a>
-      </nav>
+      <!-- Preenchido pelo app.js: muda conforme a pessoa entrou ou não. -->
+      <nav class="topo-nav" id="topo-nav" aria-label="Principal"></nav>
     </div>
   </header>
 
   <main id="app" tabindex="-1"><noscript><p class="sem-js">O Logo Ali precisa do JavaScript ligado para mostrar os serviços.</p></noscript></main>
 
   <footer class="rodape">
-    <div class="rodape-in">
-      <p><strong>Logo Ali</strong> é gratuito para quem anuncia e para quem contrata. Valores e prazos são combinados direto com o profissional.</p>
-      <p>Projeto de extensão UNIFOR 2026.2, alinhado aos ODS 8 e 17. Protótipo com dados de exemplo e números fictícios.</p>
+    <div class="container rodape-in">
+      <p><strong>Logo Ali</strong> é gratuito para quem anuncia e para quem contrata. Valor e prazo você combina direto com o profissional.</p>
+      <p>Projeto de extensão UNIFOR 2026.2 · ODS 8 e 17 · Protótipo com dados e números fictícios.</p>
+      <p><a href="#privacidade">Termos de uso e privacidade</a></p>
     </div>
   </footer>
 
   <div class="aviso" role="status" aria-live="polite" id="aviso"></div>
 
+  <dialog class="dialogo" id="dialogo" aria-labelledby="dialogo-titulo">
+    <form method="dialog">
+      <h2 id="dialogo-titulo"></h2>
+      <p id="dialogo-texto"></p>
+      <div class="acoes">
+        <button class="btn btn-secundario" value="nao">Cancelar</button>
+        <button class="btn btn-primario" value="sim" id="dialogo-sim"></button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
