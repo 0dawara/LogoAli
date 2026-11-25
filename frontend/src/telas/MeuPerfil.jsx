@@ -60,7 +60,7 @@ export function MeuPerfil() {
       <LinkVoltar href="#meus-anuncios" texto="Voltar aos meus anúncios" />
       <header class="form-cab">
         <h1>Meus dados</h1>
-        <p>Essas informações aparecem em todos os seus anúncios.</p>
+        <p>Essas informações aparecem em todos os seus anúncios</p>
       </header>
       {eu === null ? <Falha aoTentar={recarregarEu} /> : (
         <form class="form-estreito" onSubmit={salvar} noValidate>

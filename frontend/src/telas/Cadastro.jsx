@@ -92,8 +92,8 @@ export function Cadastro() {
     await recarregar();
     location.hash = `#servico-${servico.id}`;
     mostrarAviso(avisoLongo
-      ? "Serviço publicado! Para editar depois, toque em Entrar e use seu e-mail."
-      : "Serviço publicado!");
+      ? "Serviço publicado. Para editar depois, toque em Entrar e use seu e-mail."
+      : "Serviço publicado");
   }
 
   async function aoEnviar(e) {

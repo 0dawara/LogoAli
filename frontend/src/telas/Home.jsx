@@ -69,7 +69,7 @@ export function Home() {
                 <Busca />
                 <input
                   class="entrada" id="busca-texto" type="search" autocomplete="off"
-                  placeholder="Ex.: tomada, bolo, reforço de matemática"
+                  placeholder="Ex.: tomada, bolo, reforço"
                   value={filtros.texto}
                   onInput={(e) => mudar({ texto: e.currentTarget.value })}
                 />

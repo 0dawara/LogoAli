@@ -53,7 +53,7 @@ export function EtapaCodigo({ email, aoConfirmar, aoTrocarEmail }) {
   return (
     <div class="etapa-codigo" role="group" aria-label="Confirmar e-mail">
       <p>Enviamos um código de 6 números para <strong>{email}</strong>.</p>
-      <Campo nome="codigo" rotulo="Código" dica="Se não achar, olhe a caixa de spam." erro={erro}>
+      <Campo nome="codigo" rotulo="Código" dica="Se não achar, olhe a caixa de spam" erro={erro}>
         {(a) => (
           <input
             class="entrada entrada-codigo" id="codigo" name="codigo" inputMode="numeric"

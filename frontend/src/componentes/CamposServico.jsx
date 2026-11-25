@@ -13,7 +13,7 @@ export function CamposServico({ valores: v, erros, aoMudar }) {
   return (
     <fieldset>
       <legend>Seu serviço</legend>
-      <Campo nome="titulo" rotulo="O que você faz" dica="Escreva como o cliente procuraria." erro={erros.titulo}>
+      <Campo nome="titulo" rotulo="O que você faz" dica="Escreva como o cliente procuraria" erro={erros.titulo}>
         {(a) => <input class="entrada" {...texto("titulo")} maxLength={70} placeholder="Ex.: Conserto de ar-condicionado" required {...a} />}
       </Campo>
 
@@ -43,7 +43,7 @@ export function CamposServico({ valores: v, erros, aoMudar }) {
         )}
       </Campo>
 
-      <Campo nome="regiao_atendimento" rotulo="Bairros onde você atende" dica="Separe os bairros por vírgula." erro={erros.regiao_atendimento}>
+      <Campo nome="regiao_atendimento" rotulo="Bairros onde você atende" dica="Separe os bairros por vírgula" erro={erros.regiao_atendimento}>
         {(a) => <input class="entrada" {...texto("regiao_atendimento")} maxLength={200} placeholder="Ex.: Cocó, Aldeota, Papicu" required {...a} />}
       </Campo>
     </fieldset>
