@@ -1,0 +1,45 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1.2rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1180px; --gutter: 40px; --gap-columns: 24px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Papel, tinta e traço: o verde da marca (#1B5E20) puxa todos os neutros. */
+  --color-paper: oklch(97.6% 0.010 130); --color-paper-2: oklch(95% 0.014 135); --color-paper-3: oklch(91.5% 0.020 140);
+  --color-ink: oklch(22% 0.030 150); --color-ink-2: oklch(34% 0.030 150); --color-muted: oklch(46% 0.025 150);
+  --color-rule: oklch(86% 0.020 140);
+  --color-edge: oklch(60% 0.030 150); /* borda de campo: 3:1 contra o papel (RNF-03) */
+
+  /* O verde da marca, #1B5E20, é a única cor de ação. */
+  --color-accent: oklch(42.5% 0.116 144.3); --color-accent-ink: oklch(97.6% 0.010 130); --color-focus: oklch(46% 0.140 145);
+  /* A ação enche de verde da marca nos dois modos; o accent acima só colore texto e linha. */
+  --color-action: oklch(42.5% 0.116 144.3); --color-action-ink: oklch(97.6% 0.010 130);
+  /* O amarelo de letreiro, #FFC928, fica na marca (o L) e nos avisos. */
+  --color-sun: oklch(86% 0.168 87.8); --color-sun-soft: oklch(95% 0.060 95); --color-sun-ink: oklch(22% 0.030 150);
+  --color-error: oklch(50% 0.190 27); --color-error-soft: oklch(95% 0.030 27); --color-success: oklch(50% 0.120 150);
+
+  --font-display: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-outlier: var(--font-body);
+  --stretch-display: 90%; --stretch-mark: 70%; --display-weight: 700;
+
+  --radius-control: 8px; --radius-card: 12px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --control-h: 44px; /* área de toque mínima (RNF-03) */
+  --tracking-display: 0;
+  color-scheme: light dark;
+}
+
+/* Escuro derivado, não invertido: o matiz fica, o verde sobe de luminosidade. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: oklch(16.5% 0.012 150); --color-paper-2: oklch(20% 0.014 150); --color-paper-3: oklch(24% 0.016 150);
+    --color-ink: oklch(93% 0.010 140); --color-ink-2: oklch(82% 0.015 145); --color-muted: oklch(70% 0.020 145);
+    --color-rule: oklch(30% 0.018 150); --color-edge: oklch(52% 0.030 150);
+    --color-accent: oklch(72% 0.130 145); --color-accent-ink: oklch(18% 0.030 150); --color-focus: oklch(78% 0.140 145);
+    --color-sun-soft: oklch(28% 0.040 95);
+    --color-error: oklch(72% 0.170 27); --color-error-soft: oklch(26% 0.050 27);
+  }
+}
