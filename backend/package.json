@@ -1,0 +1,17 @@
+{
+  "name": "logo-ali-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --ip 0.0.0.0 --port 8787",
+    "deploy": "wrangler deploy",
+    "test": "node --test \"../shared/**/*.test.js\""
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "hono": "^4.13.22"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  }
+}

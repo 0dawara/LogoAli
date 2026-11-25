@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "logo-ali-api",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./src/index.js",
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": { "crons": ["0 12 * * *"] },
+  "secrets": { "required": ["SUPABASE_URL", "SUPABASE_CHAVE_PUBLICA", "SUPABASE_CHAVE_SECRETA", "SESSAO_SEGREDO"] },
+  "observability": { "enabled": true }
+}
