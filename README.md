@@ -126,7 +126,6 @@ Abra <http://localhost:8000> (ou use **Open with Live Server** no VS Code em `pr
 ├── docs/              # Documentação do produto (01 a 08) e pitch/
 ├── prototipo/         # Protótipo em HTML, CSS e JS puro (entregável histórico)
 ├── compose.yaml       # Docker Compose: sobe frontend e backend com recarga automática
-├── LOGO_ALI_PLAN.md   # Plano de implementação do sistema real
 ├── Faz o L.docx       # Documento original do projeto (Dreamshaper)
 └── Faz o L.pdf        # Versão em PDF do documento original
 ```
