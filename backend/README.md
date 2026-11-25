@@ -16,6 +16,8 @@ API fina em **Hono** que roda num **Cloudflare Worker** (`logo-ali-api`) e fala 
 | `supabase.js` | Clientes do Supabase (`db` administrativo, `clienteAuth` para o código por e-mail), `checar` e `pingar` |
 | `sessao.js` | Sessão em cookie assinado (`la_sessao`, HMAC) e o middleware `exigirSessao` |
 
+Em `test/`: `api.test.js` (testes de segurança), `supabase-falso.js` (Supabase em memória) e `servidor-local.js` (`npm run dev:local`).
+
 ## Variáveis do `.env`
 
 Copie `.env.exemplo` para `.env` e preencha. O arquivo não vai para o Git. Os valores são os mesmos de produção, porque o ambiente é único.
@@ -47,31 +49,50 @@ API em <http://localhost:8787>.
 npm ci && npm run dev
 ```
 
-**Testes** (regras compartilhadas, `node:test`):
+**Testes** (`node:test`): regras compartilhadas e testes de segurança da API em `test/api.test.js`, com o Supabase simulado em memória (`test/supabase-falso.js`). Não tocam no banco real.
 
 ```bash
 npm test                                  # sem Docker, em backend/
 docker compose run --rm backend npm test  # com Docker, na raiz
 ```
 
+**API local sem Supabase** (para testar o frontend sem mexer no banco de produção): `npm run dev:local`, em `backend/`, sobe a API de verdade em <http://localhost:8787> com o Supabase simulado e os anúncios de exemplo do protótipo. O código de entrada é sempre `123456`. Tudo some ao parar.
+
 ## Endpoints
 
-Erros têm o formato `{ erro, mensagem, campos? }`. O corpo das requisições é sempre JSON. As rotas com sessão exigem o cookie `la_sessao` e respondem **401** `sem_sessao` sem ele.
+Erros têm o formato `{ erro, mensagem, campos? }`. O corpo das requisições é sempre JSON. Três níveis de acesso (RN-05):
 
-| Método e rota | Sessão | Corpo | Sucesso | Erros |
+- **público:** qualquer um;
+- **sessão:** exige o cookie `la_sessao` (sem ele, **401** `sem_sessao`);
+- **conta:** sessão e perfil com os termos aceitos (sem isso, **403** `sem_perfil`).
+
+Toda requisição que não é `GET` precisa do cabeçalho **`X-Logo-Ali: 1`** (sem ele, **403** `origem`).
+
+| Método e rota | Acesso | Corpo | Sucesso | Erros |
 | :--- | :---: | :--- | :--- | :--- |
-| `GET /api/saude` | não | — | `200 {ok:true}` | 500 |
-| `GET /api/catalogo` | não | — | `200 {categorias, bairros, prestadores, servicos}` (só anúncios `ATIVO`; e-mail do prestador só se `mostrar_email`) | 500 |
-| `POST /api/auth/codigo` | não | `{email}` | `204` (código enviado por e-mail) | 400 `campos.email`; 429 `muitas_tentativas` |
-| `POST /api/auth/verificar` | não | `{email, codigo}` | `200 {prestador: {id, nome_completo, nome_comercial} \| null}` e cria a sessão | 400 `campos.codigo` / `codigo_invalido`; 429 |
-| `POST /api/auth/sair` | não | — | `204` e apaga o cookie | — |
-| `GET /api/eu` | sim | — | `200 {email, prestador \| null, servicos}` (todos os anúncios, qualquer status) | 401 |
-| `PUT /api/eu` | sim | `{nome_completo, nome_comercial, cidade, bairro_base, whatsapp, mostrar_email, aceite_lgpd}` | `200` com o prestador. Cria na primeira vez (exige `aceite_lgpd: true`) e atualiza nas seguintes | 400 `campos`; 409 `whatsapp_em_uso` |
-| `POST /api/servicos` | sim | `{titulo, categoria_id, descricao, regiao_atendimento}` | `201` com o anúncio | 400 `campos`; 409 `sem_perfil` ou `limite` (10 por prestador) |
-| `PATCH /api/servicos/:id` | sim | qualquer campo acima, mais `status` (`ATIVO` ou `INATIVO`) | `200` com o anúncio | 400; 403 `bloqueado`; 404 (inclui anúncio de outra pessoa) |
-| `DELETE /api/servicos/:id` | sim | — | `204` | 404 |
+| `GET /api/saude` | público | — | `200 {ok:true}` | 500 |
+| `GET /api/publico` | público | — | `200 {categorias, bairros}` (nada de prestadores) | 500 |
+| `GET /api/anuncios/:id` | público | — | `200 {servico, prestador: {nome, bairro_base, cidade}}`: só anúncio `ATIVO`, sem WhatsApp, e-mail ou nome completo (`nome` é o apelido ou o primeiro nome) | 404 |
+| `GET /api/catalogo` | conta | — | `200 {categorias, bairros, prestadores, servicos}` (só anúncios `ATIVO`; e-mail do prestador só se `mostrar_email`) | 401; 403 |
+| `POST /api/auth/codigo` | público | `{email, modo}` (`modo`: `criar` ou `entrar`) | `204` nos dois modos, exista a conta ou não. `criar` cria o usuário se preciso; `entrar` só envia se a conta existir | 400 `campos.email`; 429 `muitas_tentativas` |
+| `POST /api/auth/verificar` | público | `{email, codigo}` | `200 {perfil \| null, prestador \| null}` e cria a sessão | 400 `campos.codigo` / `codigo_invalido`; 429 |
+| `POST /api/auth/sair` | público | — | `204` e apaga o cookie | — |
+| `GET /api/eu` | sessão | — | `200 {email, perfil \| null, prestador \| null, servicos}` (os anúncios da pessoa, qualquer status) | 401 (também se a conta foi apagada) |
+| `PUT /api/eu` | sessão | `{nome, cidade, bairro, aceite_termos}` | `200` com o perfil. Cria na primeira vez; `aceite_termos: true` é exigido enquanto os termos não foram aceitos. Copia bairro e cidade para o prestador | 400 `campos` (inclui `termos`) |
+| `DELETE /api/eu` | sessão | — | `204`: apaga o usuário no Auth; perfil, prestador e anúncios saem em cascata (LGPD) | 401 |
+| `PUT /api/eu/prestador` | conta | `{nome_completo, nome_comercial, cidade, bairro_base, whatsapp, mostrar_email, aceite_lgpd}` | `200` com o prestador. Cria na primeira vez (exige `aceite_lgpd: true`). Copia bairro e cidade para o perfil | 400 `campos`; 409 `whatsapp_em_uso` |
+| `POST /api/servicos` | conta | `{titulo, categoria_id, descricao, regiao_atendimento}` | `201` com o anúncio | 400 `campos`; 409 `sem_prestador` ou `limite` (10 por prestador) |
+| `PATCH /api/servicos/:id` | sessão | qualquer campo acima, mais `status` (`ATIVO` ou `INATIVO`) | `200` com o anúncio | 400; 403 `bloqueado`; 404 (inclui anúncio de outra pessoa) |
+| `DELETE /api/servicos/:id` | sessão | — | `204` | 404 |
 
-**Segurança.** A proteção contra CSRF vem de `SameSite=Lax`, corpo obrigatoriamente JSON e nenhum CORS habilitado. Não há *rate limit* próprio: os Workers não compartilham memória entre instâncias. Os controles são os limites do Supabase Auth (1 código por minuto por e-mail e teto de envios por hora), o WhatsApp único e o máximo de 10 anúncios por prestador.
+**Segurança.**
+
+- **Dados pessoais:** contato (WhatsApp, e-mail) e nome completo só saem do servidor para quem tem conta completa. A rota pública do anúncio monta a resposta campo a campo, então uma mudança na consulta não vaza dado por acidente.
+- **Contas:** pedir código não revela se o e-mail tem conta (resposta igual nos dois modos), e o código entra só na conta do próprio e-mail. Excluir a conta apaga tudo; um cookie guardado depois disso não abre mais nada.
+- **CSRF:** cookie `SameSite=Lax`, cabeçalho `X-Logo-Ali` obrigatório fora do `GET` (outro site não consegue enviá-lo sem CORS, que a API nunca libera) e nenhum CORS habilitado.
+- **Cabeçalhos:** a API responde com `Cache-Control: no-store` (salvo `/publico`) e `X-Content-Type-Options: nosniff`. O site (`frontend/public/_headers`) manda CSP, `X-Frame-Options`, `Referrer-Policy` e `Permissions-Policy`.
+- **Limites:** não há *rate limit* próprio, porque os Workers não compartilham memória entre instâncias. Os controles são os limites do Supabase Auth (1 código por minuto por e-mail e teto de envios por hora), o WhatsApp único e o máximo de 10 anúncios por prestador.
+- **O que ainda vale saber:** quem tem conta vê o WhatsApp de todos os prestadores de uma vez (é o propósito do catálogo). Sair da conta apaga o cookie deste navegador, mas não invalida uma cópia roubada antes do fim dos 30 dias.
 
 ## Banco de dados
 
@@ -81,6 +102,7 @@ Tabelas (esquema completo em `supabase/migrations/`):
 | :--- | :--- |
 | `categorias` | `id`, `nome`, `icone`, `descricao`, `ordem` |
 | `bairros` | `nome` |
+| `perfis` | `usuario_id` (chave, FK `auth.users`, *cascade*), `nome`, `cidade`, `bairro`, `aceite_termos_em` (nulo enquanto os termos não foram aceitos), `criado_em`, `atualizado_em` |
 | `prestadores` | `id`, `usuario_id` (único, FK `auth.users`), `email` (privado), `mostrar_email`, `nome_completo`, `nome_comercial`, `cidade`, `bairro_base`, `whatsapp` (único), `aceite_lgpd_em`, `criado_em` |
 | `servicos` | `id`, `prestador_id`, `categoria_id`, `titulo`, `descricao`, `regiao_atendimento`, `status` (`ATIVO`, `INATIVO`, `BLOQUEADO`), `data_criacao`, `atualizado_em` |
 
@@ -95,6 +117,8 @@ npx supabase db push
 ```
 
 **Nova migration:** `npx supabase migration new <nome>`, editar o `.sql` criado em `supabase/migrations/` e rodar `npx supabase db push`.
+
+**`20261126000000_perfis.sql` (conta para todo mundo):** cria a tabela `perfis` e dá um perfil a cada prestador que já existia, com os termos **ainda não aceitos**. Na próxima vez que entrar, a pessoa vê "Onde você mora?" com o aceite dos termos antes de voltar ao catálogo. **Aplique antes de publicar o código novo**: a API passa a ler `perfis` (ver [`docs/08`](../docs/08_operacao_e_manutencao.md#2-publicação-deploy)).
 
 **Stack local (opcional, só para testes).** O CLI sobe um Supabase completo em Docker, com um servidor de e-mail de teste (Mailpit) que recebe os códigos: `npx supabase start`, depois `npx supabase status -o env` para pegar as chaves e apontar o `.env` para `http://127.0.0.1:54321`. Para parar: `npx supabase stop`. O fluxo normal do projeto não depende disso.
 

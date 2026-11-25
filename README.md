@@ -16,10 +16,15 @@ Muitos trabalhadores informais dependem do "boca a boca" ou de postagens dispers
 
 **O que o sistema faz:**
 
-- **Catálogo público** com busca por texto, categorias e filtro por bairro (RF-04, RF-05).
-- **Página do anúncio** com WhatsApp, ligação e link para compartilhar (RF-06, RF-07).
-- **Cadastro de anúncio** com prévia ao vivo e aviso de LGPD (RF-01 a RF-03).
-- **Área do prestador:** login com **código de 6 números enviado ao e-mail** (sem senha) para editar, pausar e excluir os próprios anúncios (RF-08).
+- **Página inicial** que explica o serviço, para quem ainda não tem conta (RF-10).
+- **Conta para todo mundo**, sem senha: nome, e-mail e bairro, com **código de 6 números enviado ao e-mail** (RF-09).
+- **Catálogo para quem tem conta**, com busca por texto, categorias e filtro por bairro (RF-04, RF-05, RN-05). O contato dos prestadores nunca sai do servidor para quem não entrou.
+- **Página do anúncio** com WhatsApp, ligação e link para compartilhar (RF-06, RF-07). Quem abre o link sem conta vê o anúncio sem o contato.
+- **Cadastro de anúncio em etapas** com prévia ao vivo e aviso de LGPD (RF-01 a RF-03).
+- **Minha conta:** editar, pausar e excluir anúncios, corrigir os dados e excluir a conta com tudo o que ela publicou (RF-08, RF-09).
+- **Tema claro e escuro**, com as cores do QuebraGalho.
+
+> O site publicado ainda roda a versão anterior (catálogo aberto, sem landing) até a próxima publicação; o passo a passo está em [`docs/08`](docs/08_operacao_e_manutencao.md#2-publicação-deploy).
 
 **Objetivos de Desenvolvimento Sustentável (ONU):**
 
@@ -100,13 +105,14 @@ Publicação, contas, moderação de anúncios e problemas comuns: [`docs/08_ope
 | [06 · Arquitetura e modelo de dados](docs/06_arquitetura_e_modelo_de_dados.md) | Arquitetura, modelo de dados (Prestador, Categoria, Serviço), mapa de telas e navegação |
 | [07 · Plano de trabalho](docs/07_plano_de_trabalho.md) | 10 componentes, 4 contatos com a comunidade, tarefas, datas e marcos |
 | [08 · Operação e manutenção](docs/08_operacao_e_manutencao.md) | Contas (Cloudflare, Supabase, Gmail), publicação, moderação, limites do plano gratuito e limpeza de dados |
+| [09 · Identidade visual e experiência](docs/09_identidade_visual_e_experiencia.md) | Princípios de UX, cores (esquema do QuebraGalho) com contrastes, tema claro/escuro, tipografia, componentes, fluxos e o que muda no frontend |
 | [Pitch](docs/pitch/README.md) | Pitch de 5 minutos: slides Marp, roteiro e exportações em PDF/PPTX |
 
 ---
 
 ## 🧪 Protótipo
 
-Entregável histórico em [`prototipo/`](prototipo/README.md): as três telas iniciais (catálogo, detalhe e cadastro) em HTML5, CSS3 e JavaScript puro (RNF-04), sem dependências, com os cadastros salvos no `localStorage`. O visual e os textos do sistema real vêm dele.
+Protótipo navegável em [`prototipo/`](prototipo/README.md), em HTML5, CSS3 e JavaScript puro (RNF-04), sem dependências, com os dados salvos no `localStorage`. Desde a versão 2 cobre o produto inteiro com um visual mais leve: landing pública, conta para todo mundo (sem senha, com código no e-mail), catálogo e contatos só para quem entrou, cadastro de anúncio em etapas e Minha conta. É a referência para a próxima rodada do frontend e da API. Cores, tipografia e fluxos estão em [`docs/09`](docs/09_identidade_visual_e_experiencia.md).
 
 ```bash
 cd prototipo && python3 -m http.server 8000
@@ -123,8 +129,8 @@ Abra <http://localhost:8000> (ou use **Open with Live Server** no VS Code em `pr
 ├── frontend/          # Interface Preact + Vite
 ├── backend/           # API Hono + migrations do Supabase (supabase/)
 ├── shared/            # Regras de validação usadas pelo front e pela API
-├── docs/              # Documentação do produto (01 a 08) e pitch/
-├── prototipo/         # Protótipo em HTML, CSS e JS puro (entregável histórico)
+├── docs/              # Documentação do produto (01 a 09) e pitch/
+├── prototipo/         # Protótipo em HTML, CSS e JS puro (referência de visual e fluxos)
 ├── compose.yaml       # Docker Compose: sobe frontend e backend com recarga automática
 ├── Faz o L.docx       # Documento original do projeto (Dreamshaper)
 └── Faz o L.pdf        # Versão em PDF do documento original

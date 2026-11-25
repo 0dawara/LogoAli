@@ -84,6 +84,13 @@ O modelo de informação organiza-se em três entidades centrais:
 
 ## 3. Dicionário de Dados
 
+### Entidade: `Perfil` (versão 2)
+Conta de qualquer pessoa que usa o Logo Ali, contrate ou anuncie (RF-09). Quem anuncia tem também um `Prestador` ligado ao mesmo usuário.
+* `usuario_id` (UUID, Chave Primária): Referência ao usuário do Supabase Auth (*cascade*: apagar o usuário apaga o perfil, o prestador e os anúncios). Nunca é exposto pela API.
+* `nome` (String, Obrigatório): Como a pessoa quer ser chamada (2 a 60 letras).
+* `cidade` e `bairro` (String, Obrigatórios): Onde a pessoa mora. Não aparecem para ninguém; servem para ordenar o catálogo. Para quem anuncia, são os mesmos `cidade` e `bairro_base` do prestador.
+* `aceite_termos_em` (DateTime, Opcional): Quando aceitou os termos de uso e a política de privacidade. Enquanto estiver vazio, a API não libera o catálogo.
+
 ### Entidade: `Prestador`
 * `id` (String, Chave Primária): Identificador único do prestador.
 * `nome_completo` (String, Obrigatório): Nome civil do profissional.
@@ -156,6 +163,8 @@ O usuário navega por três telas/visões essenciais, mais três telas da área 
 6. **Tela 6 — Meu perfil (RF-08):**
    - Edita os dados do prestador (nome, bairro, WhatsApp e se o e-mail aparece no anúncio).
 
+> **Versão 2 (no código, ainda não publicada):** acrescenta uma landing pública, exige conta (nome e e-mail, sem senha) para ver o catálogo e os contatos, divide o cadastro de anúncio em etapas curtas, junta as telas 5 e 6 em **Minha conta** e acrescenta a tela "Seu anúncio está no ar". No banco, entra a entidade `Perfil` (seção 3); na API, as rotas e regras de acesso estão em [`backend/README.md`](../backend/README.md#endpoints). Detalhes em [`09_identidade_visual_e_experiencia.md`](09_identidade_visual_e_experiencia.md) e requisitos em [`05`](05_requisitos_e_historias_de_usuario.md) (RF-09, RF-10, RN-05).
+
 ---
 
 ## 5. Diretrizes de Codificação Frontend
@@ -163,7 +172,7 @@ O usuário navega por três telas/visões essenciais, mais três telas da área 
 * **Semântica HTML5:** Uso correto de `<header>`, `<nav>`, `<main>`, `<section>`, `<article>` (para cada card) e `<footer>`.
 * **CSS3 Moderno:**
   - Layout da grade de serviços baseado em `display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));`.
-  - Paleta de cores com alto contraste para garantir acessibilidade em luz solar (uso em campo).
+  - Paleta de cores com alto contraste para garantir acessibilidade em luz solar (uso em campo). Cores, tipografia e componentes em [`09_identidade_visual_e_experiencia.md`](09_identidade_visual_e_experiencia.md).
 * **JavaScript com Preact (JSX):**
   - O front é feito em **Preact + Vite**, com as telas como componentes e rotas por hash (`#inicio`, `#servico-<id>`, `#anunciar`...). Os textos e o visual vêm do protótipo.
   - O catálogo é carregado uma vez de `GET /api/catalogo` e a filtragem acontece no navegador, instantânea, sem recarregar a página.

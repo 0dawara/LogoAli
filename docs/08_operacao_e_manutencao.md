@@ -36,7 +36,7 @@ A cada **push na `main`**, o Cloudflare (Workers Builds) publica os dois Workers
 | Worker | Pasta | Build | Deploy |
 | :--- | :--- | :--- | :--- |
 | `logo-ali-api` | `backend` | — | `npx wrangler deploy` |
-| `logo-ali` | `frontend` | `npm run build` | `npx wrangler deploy` |
+| `logo-ali` | `frontend` | — | `npx wrangler deploy` |
 
 **Primeira publicação** (um integrante, uma vez). O **backend vem antes do frontend**, porque o frontend se liga ao backend por *service binding* e exige que `logo-ali-api` já exista.
 
@@ -44,6 +44,15 @@ A cada **push na `main`**, o Cloudflare (Workers Builds) publica os dois Workers
 2. Em `backend/`: `npx wrangler login`, depois `npx wrangler secret put <NOME>` para cada um dos 4 segredos e `npm run deploy`.
 3. No painel da Cloudflare, conectar o repositório aos dois Workers com os dados da tabela acima.
 4. No Supabase, em **Auth → URL Configuration**, colocar como *Site URL* o endereço do frontend: `https://logo-ali.<subdominio>.workers.dev`.
+
+**Atualização "conta para todo mundo" (versão 2, nov/2026).** Como o push na `main` publica sozinho, a ordem importa:
+
+1. **Antes do push**, aplicar a migration nova no Supabase, em `backend/`: `npx supabase db push`. Ela cria a tabela `perfis` e dá um perfil a cada prestador que já existia. Antes disso, a API nova responderia erro 500 em `/api/eu` e no catálogo.
+2. Fazer o push. Os dois Workers sobem juntos; o site antigo para de chamar o catálogo sem conta.
+3. Conferir em produção: `/api/saude` responde `{"ok":true}`; `/api/catalogo` sem entrar responde 401; a landing abre; criar uma conta de teste, entrar no catálogo e excluir a conta em Minha conta.
+4. Avisar os prestadores que já anunciavam: na próxima vez que entrarem, o site pede o bairro e o aceite dos novos termos.
+
+**Teste sem tocar no banco.** Para testar o frontend sem usar o projeto Supabase de produção: em `backend/`, `npm run dev:local` (API de verdade com Supabase simulado, código sempre `123456`); em `frontend/`, `npm run dev`.
 
 **Logs.** No painel da Cloudflare, abra o Worker `logo-ali-api` → **Observability**. Os erros 500 da API aparecem ali com a mensagem original.
 
@@ -55,9 +64,9 @@ O anúncio é publicado **na hora**, sem aprovação prévia. A equipe age depoi
 
 | Quero... | Como fazer |
 | :--- | :--- |
-| **Ocultar um anúncio** | Supabase → Table Editor → `servicos` → trocar `status` para `BLOQUEADO`. Ele some do catálogo. Em "Meus anúncios", o dono vê "Oculto pela equipe" e não consegue editar nem reativar |
+| **Ocultar um anúncio** | Supabase → Table Editor → `servicos` → trocar `status` para `BLOQUEADO`. Ele some do catálogo e do link público. Em "Minha conta", o dono vê "Ocultado pela equipe" e não consegue editar nem reativar |
 | **Reexibir um anúncio** | Mesma tela, trocar `status` de volta para `ATIVO` |
-| **Banir uma pessoa** | Supabase → Authentication → Users → apagar o usuário. O *cascade* remove o prestador e todos os anúncios dele |
+| **Banir uma pessoa** | Supabase → Authentication → Users → apagar o usuário. O *cascade* remove o perfil, o prestador e todos os anúncios dele |
 
 ---
 
@@ -78,6 +87,8 @@ Se o projeto pausar mesmo assim, abra o painel do Supabase e use **Restore proje
 | "**Código errado ou vencido**" | O código vale por 1 hora e só funciona uma vez | Pedir um novo código |
 | O **site abre sem serviços** ou com erro | API ou banco fora do ar | Abrir `/api/saude` no endereço do site. Se não responder `{"ok":true}`, ver os logs do `logo-ali-api` e se o Supabase está pausado |
 | "**Este WhatsApp já está em outro cadastro**" | O número é único: já existe um prestador com ele | A pessoa deve entrar com o e-mail usado no primeiro cadastro |
+| Depois de entrar, o site pede **bairro e aceite dos termos** | Conta antiga (de antes da versão 2) ou que não terminou o cadastro: o perfil ainda não tem os termos aceitos | É esperado: basta preencher uma vez |
+| "**Algo deu errado**" em tudo depois de publicar a versão 2 | A migration `perfis` não foi aplicada | Rodar `npx supabase db push` em `backend/` (seção 2) |
 | O `wrangler deploy` falha com secret faltando | Algum dos 4 segredos não foi cadastrado | Rodar `npx wrangler secret put <NOME>` |
 
 ---
