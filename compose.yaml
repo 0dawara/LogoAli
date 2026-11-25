@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    ports: ["8787:8787"]
+    env_file: ./backend/.env
+    develop:
+      watch:
+        - { action: sync, path: ./backend/src, target: /app/backend/src }
+        - { action: sync, path: ./shared, target: /app/shared }
+        - { action: sync+restart, path: ./backend/wrangler.jsonc, target: /app/backend/wrangler.jsonc }
+        - { action: rebuild, path: ./backend/package.json }
+  frontend:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    ports: ["5173:5173"]
+    environment:
+      API_URL: http://backend:8787
+    depends_on: [backend]
+    develop:
+      watch:
+        - { action: sync, path: ./frontend/src, target: /app/frontend/src }
+        - { action: sync, path: ./frontend/public, target: /app/frontend/public }
+        - { action: sync, path: ./frontend/index.html, target: /app/frontend/index.html }
+        - { action: sync, path: ./shared, target: /app/shared }
+        - { action: sync+restart, path: ./frontend/vite.config.js, target: /app/frontend/vite.config.js }
+        - { action: rebuild, path: ./frontend/package.json }
