@@ -31,8 +31,33 @@ export const MENSAGENS = {
   limite: "Você já tem 10 anúncios. Exclua um para criar outro.",
   bloqueado: "Este anúncio foi ocultado pela equipe do Logo Ali e não pode ser editado.",
   sem_sessao: "Entre com seu e-mail para continuar.",
-  interno: "Algo deu errado do nosso lado. Tente de novo em instantes."
+  sem_perfil: "Falta completar sua conta: informe seu bairro.",
+  interno: "Algo deu errado do nosso lado. Tente de novo em instantes.",
+  nome: "Diga como podemos te chamar.",
+  bairro: "Informe o bairro onde você mora.",
+  termos: "Marque esta opção para criar a conta."
 };
+
+// Conta de quem usa o Logo Ali (RF-09): vale para quem contrata e para quem anuncia.
+export function limparPerfil(entrada = {}) {
+  return {
+    nome: texto(entrada.nome),
+    cidade: texto(entrada.cidade),
+    bairro: texto(entrada.bairro)
+  };
+}
+
+export function validarPerfil(p) {
+  const erros = {};
+  if (!entre(p.nome, 2, 60)) erros.nome = MENSAGENS.nome;
+  if (!entre(p.bairro, 2, 60)) erros.bairro = MENSAGENS.bairro;
+  if (!entre(p.cidade, 2, 60)) erros.cidade = MENSAGENS.cidade;
+  return erros;
+}
+
+// Só o que pode aparecer para quem não entrou: o apelido ou o primeiro nome, nunca o nome completo.
+export const nomePublico = (p) =>
+  texto(p?.nome_comercial) || texto(p?.nome_completo).split(/\s+/)[0] || "";
 
 const texto = (v) => (typeof v === "string" ? v.trim() : "");
 

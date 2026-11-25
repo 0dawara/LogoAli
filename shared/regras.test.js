@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  limparPrestador, telefoneValido, validarPrestador, validarServico
+  limparPerfil, limparPrestador, nomePublico, telefoneValido, validarPerfil, validarPrestador, validarServico
 } from "./regras.js";
 
 const prestadorOk = {
@@ -42,4 +42,18 @@ test("limparPrestador mantém só as chaves conhecidas", () => {
   const r = limparPrestador({ whatsapp: "(85) 9 9999-9999", extra: 1 });
   assert.equal(r.whatsapp, "85999999999");
   assert.equal("extra" in r, false);
+});
+
+test("validarPerfil", () => {
+  const ok = { nome: "Ana", cidade: "Fortaleza", bairro: "Montese" };
+  assert.deepEqual(validarPerfil(limparPerfil(ok)), {});
+  assert.ok("nome" in validarPerfil(limparPerfil({ ...ok, nome: " A " })));
+  assert.ok("bairro" in validarPerfil(limparPerfil({ ...ok, bairro: "" })));
+  assert.equal("extra" in limparPerfil({ ...ok, extra: 1 }), false);
+});
+
+test("nomePublico nunca devolve o nome completo", () => {
+  assert.equal(nomePublico({ nome_completo: "Raimundo Ferreira", nome_comercial: "" }), "Raimundo");
+  assert.equal(nomePublico({ nome_completo: "Francisca Lima", nome_comercial: "Fran Costuras" }), "Fran Costuras");
+  assert.equal(nomePublico(null), "");
 });
