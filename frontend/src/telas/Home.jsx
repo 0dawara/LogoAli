@@ -2,7 +2,7 @@ import { useContext, useRef, useState } from "preact/hooks";
 import { Card } from "../componentes/Card.jsx";
 import { Contexto, categoria, prestadorDe } from "../contexto.js";
 import { useTitulo } from "../hooks.js";
-import { Busca } from "../icones.jsx";
+import { Busca, IconeCategoria } from "../icones.jsx";
 import { listaBairros, normalizar } from "../util.js";
 
 // No escopo do módulo para sobreviver à ida e volta do Detalhe.
@@ -92,7 +92,7 @@ export function Home() {
           <button class="chip" type="button" aria-pressed={filtros.cat === ""} onClick={() => mudar({ cat: "" })}>Todos</button>
           {catalogo.categorias.map((c) => (
             <button key={c.id} class="chip" type="button" aria-pressed={filtros.cat === c.id} onClick={() => mudar({ cat: c.id })}>
-              <span class="ic" aria-hidden="true">{c.icone}</span>{c.nome}
+              <IconeCategoria id={c.id} />{c.nome}
             </button>
           ))}
         </div>

@@ -1,7 +1,7 @@
 import { useContext } from "preact/hooks";
 import { LIMITE_DESCRICAO } from "../../../shared/regras.js";
 import { Contexto } from "../contexto.js";
-import { Alerta } from "../icones.jsx";
+import { Alerta, IconeCategoria } from "../icones.jsx";
 import { Campo } from "./Campo.jsx";
 
 export function CamposServico({ valores: v, erros, aoMudar }) {
@@ -23,7 +23,7 @@ export function CamposServico({ valores: v, erros, aoMudar }) {
           {catalogo.categorias.map((c) => (
             <label class="cat-opcao" key={c.id}>
               <input type="radio" name="categoria_id" value={c.id} checked={v.categoria_id === c.id} onChange={() => aoMudar("categoria_id", c.id)} />
-              <span><span aria-hidden="true">{c.icone}</span>{c.nome}</span>
+              <span><IconeCategoria id={c.id} />{c.nome}</span>
             </label>
           ))}
         </div>

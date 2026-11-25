@@ -1,6 +1,6 @@
 import { useContext } from "preact/hooks";
 import { Contexto, categoria } from "../contexto.js";
-import { Conversa, Pino } from "../icones.jsx";
+import { Conversa, IconeCategoria, Pino } from "../icones.jsx";
 import { linkWhatsApp, listaBairros, nomeExibido } from "../util.js";
 
 export function Card({ s, p, previa = false }) {
@@ -10,7 +10,7 @@ export function Card({ s, p, previa = false }) {
   return (
     <article class="card">
       <a class="card-corpo" href={previa ? "#" : `#servico-${s.id}`} {...inerte}>
-        <span class="card-cat"><span aria-hidden="true">{cat.icone}</span> {cat.nome}</span>
+        <span class="card-cat"><IconeCategoria id={cat.id} /> {cat.nome}</span>
         <h3>{s.titulo || "Título do seu serviço"}</h3>
         <p class="card-quem">{nomeExibido(p) || "Seu nome"}</p>
         <p class="card-onde">

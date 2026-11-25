@@ -4,6 +4,7 @@ import { api, limparDica } from "../api.js";
 import { Falha } from "../componentes/Falha.jsx";
 import { LinkVoltar } from "../componentes/LinkVoltar.jsx";
 import { Contexto, categoria } from "../contexto.js";
+import { IconeCategoria } from "../icones.jsx";
 import { useEu, useTitulo } from "../hooks.js";
 import { primeiroNome } from "../util.js";
 
@@ -77,8 +78,8 @@ export function MeusAnuncios() {
     <div class="secao">
       <LinkVoltar />
       <header class="form-cab">
-        <h1>Olá, {primeiroNome(eu.prestador)}</h1>
-        <p>{eu.servicos.length === 1 ? "Você tem 1 anúncio." : `Você tem ${eu.servicos.length} anúncios.`}</p>
+        <h1>Meus anúncios</h1>
+        <p>{primeiroNome(eu.prestador)}, {eu.servicos.length === 1 ? "1 anúncio" : `${eu.servicos.length} anúncios`}</p>
         <div class="acoes-meus">
           {!cheio && <a class="btn btn-sol" href="#anunciar">Novo anúncio</a>}
           <a class="btn btn-linha" href="#meu-perfil">Editar meus dados</a>
@@ -95,7 +96,7 @@ export function MeusAnuncios() {
               <li class="item-meu" key={s.id}>
                 <div class="item-meu-info">
                   <h2>{s.titulo}</h2>
-                  <p><span aria-hidden="true">{cat.icone}</span> {cat.nome}</p>
+                  <p class="com-icone"><IconeCategoria id={cat.id} /> {cat.nome}</p>
                 </div>
                 <span class={`status ${classe}`}>{rotulo}</span>
                 {s.status !== "BLOQUEADO" && (

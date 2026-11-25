@@ -3,7 +3,7 @@ import { Card } from "../componentes/Card.jsx";
 import { LinkVoltar } from "../componentes/LinkVoltar.jsx";
 import { useTitulo } from "../hooks.js";
 import { Contexto, categoria, porId, prestadorDe } from "../contexto.js";
-import { Conversa, Link, Telefone } from "../icones.jsx";
+import { Conversa, IconeCategoria, Link, Telefone } from "../icones.jsx";
 import { NaoEncontrado } from "./NaoEncontrado.jsx";
 import { soDigitos } from "../../../shared/regras.js";
 import {
@@ -51,7 +51,7 @@ export function Detalhe({ id }) {
         <div class="detalhe">
           <article>
             <header class="detalhe-cab">
-              <span class="card-cat"><span aria-hidden="true">{cat.icone}</span> {cat.nome}</span>
+              <span class="card-cat"><IconeCategoria id={cat.id} /> {cat.nome}</span>
               <h1>{s.titulo}</h1>
               <div class="pessoa">
                 <span class="avatar" aria-hidden="true">{iniciais(p.nome_completo)}</span>
