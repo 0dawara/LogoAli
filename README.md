@@ -43,7 +43,40 @@ Fonte oficial: [`Faz o L.docx`](Faz%20o%20L.docx) e [`Faz o L.pdf`](Faz%20o%20L.
 | [`05_requisitos_e_historias_de_usuario.md`](docs/05_requisitos_e_historias_de_usuario.md) | Seções 3 e 4 | Requisitos Funcionais (RF-01 a RF-08, sendo RF-08 pós-MVP), Requisitos Não-Funcionais (RNF-01 a RNF-05), regras de negócio e Histórias de Usuário com critérios BDD (*Given/When/Then*). | Equipe Completa (Jonathas, Levi e Thiago) |
 | [`06_arquitetura_e_modelo_de_dados.md`](docs/06_arquitetura_e_modelo_de_dados.md) | Seções 3 e 4 | Arquitetura da aplicação web, modelo lógico de dados (Prestador, Categoria, Serviço), mapa de telas, fluxo de navegação e diretrizes frontend (HTML5/CSS3/JS). | Equipe Completa (Jonathas, Levi e Thiago) |
 | [`07_plano_de_trabalho.md`](docs/07_plano_de_trabalho.md) | Seções 7 e 8 | Plano de trabalho com 10 componentes focados no desenvolvimento e em 4 contatos curtos com a comunidade, tarefas, responsáveis, datas (05/10 a 18/12/2026) e marcos de entrega. | Equipe Completa (Jonathas, Levi e Thiago) |
+| [`08_operacao_e_manutencao.md`](docs/08_operacao_e_manutencao.md) | Seções 3 e 8 | Contas e serviços (Cloudflare, Supabase, Gmail), publicação, moderação de anúncios, pausa do Supabase, problemas comuns, limites do plano gratuito e limpeza de dados de teste. | Equipe Completa (Jonathas, Levi e Thiago) |
 | [`pitch.md`](docs/pitch/pitch.md) | — | Pitch de 5 min (slides Marp + roteiro nas notas) | Equipe Completa (Jonathas, Levi e Thiago) |
+
+---
+
+## 💻 Sistema (frontend + backend)
+
+O sistema real publica os anúncios para todo mundo e permite que o prestador entre com um **código de 6 números enviado ao e-mail** (sem senha) para editar, pausar e excluir os próprios anúncios (RF-08). O visual e os textos vêm do protótipo.
+
+```mermaid
+flowchart LR
+  N[Navegador] --> F["Worker logo-ali<br/>(arquivos do front)"]
+  F -- "/api/* via service binding" --> A["Worker logo-ali-api<br/>(Hono)"]
+  A --> S[("Supabase<br/>Postgres + Auth")]
+```
+
+- **Frontend:** Preact + Vite, em [`frontend/`](frontend/README.md).
+- **Backend:** API em Hono no Cloudflare Workers, em [`backend/`](backend/README.md). Só ela acessa o banco, que é fechado por RLS.
+- **Operação:** contas, publicação, moderação e problemas comuns em [`docs/08_operacao_e_manutencao.md`](docs/08_operacao_e_manutencao.md).
+
+### Início rápido com Docker
+
+1. Abra o Docker Desktop.
+2. Copie o modelo de variáveis e preencha com os dados do projeto Supabase (a tabela de onde tirar cada valor está em [`backend/README.md`](backend/README.md)):
+   ```bash
+   cp backend/.env.exemplo backend/.env
+   ```
+3. Na raiz do repositório:
+   ```bash
+   docker compose up --build --watch
+   ```
+4. Abra <http://localhost:5173>. A API responde em <http://localhost:8787>, e o front a acessa pelo caminho `/api`.
+
+O ambiente é único: o desenvolvimento local fala com o **mesmo** projeto Supabase da publicação. Também dá para rodar cada projeto sem Docker (instruções nos READMEs de `frontend/` e `backend/`).
 
 ---
 
@@ -74,9 +107,13 @@ Para detalhes de arquitetura local, dados de exemplo e decisões do protótipo, 
 .
 ├── Faz o L.docx             # Documento original do projeto (Dreamshaper)
 ├── Faz o L.pdf              # Versão em PDF do documento original
-├── docs/                    # Documentação técnica e de produto (01 a 07)
+├── docs/                    # Documentação técnica e de produto (01 a 08)
 │   └── pitch/               # Slides Marp, temas e exportações (PDF/PPTX)
-├── prototipo/               # Protótipo web responsivo (HTML, CSS e JS puro)
+├── frontend/                # Preact + Vite (interface). Ver frontend/README.md
+├── backend/                 # API Hono + Supabase (migrations em supabase/). Ver backend/README.md
+├── shared/                  # Regras de validação usadas pelo front e pela API
+├── compose.yaml             # Docker Compose: sobe frontend e backend com recarga automática
+├── prototipo/               # Protótipo web responsivo (HTML, CSS e JS puro), entregável histórico
 └── README.md                # Visão geral e guia do repositório
 ```
 
@@ -86,5 +123,5 @@ Para detalhes de arquitetura local, dados de exemplo e decisões do protótipo, 
 
 1. **Documentação e Discovery:** Especificação completa de requisitos e alinhamento comunitário.
 2. **Protótipo e Feedback:** Wireframes validados com a comunidade antes da codificação — protótipo navegável disponível em `prototipo/`.
-3. **Desenvolvimento Web:** Construção da aplicação em HTML5 semântico, CSS3 responsivo e JavaScript interativo.
+3. **Desenvolvimento Web:** Construção da aplicação com Preact (front), Hono no Cloudflare Workers (API) e Supabase (banco e login), publicada em `workers.dev`.
 4. **Validação em Campo:** Teste com prestadores autônomos locais, medição do impacto comunitário (meta: 100 pessoas) e devolutiva com apresentação do site publicado.

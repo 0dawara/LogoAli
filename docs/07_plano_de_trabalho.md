@@ -193,9 +193,9 @@ Os três integrantes desenvolvem o site. Cada componente tem um **líder** (resp
 | 11/12 | Meta de 100 pessoas impactadas apurada | JL |
 | 17/12 | Submissão no Dreamshaper | LF |
 
-## 6. Observações e Decisões Pendentes
+## 6. Observações e Decisões
 
-- **Decisão técnica até 30/10 (armazenamento dos dados):** o plano usa LocalStorage com JSON (`docs/06`), que funciona bem para demonstrar o sistema, mas guarda os cadastros apenas no navegador de quem cadastrou. Assim, um prestador cadastrado na sessão de 02/12 não aparece para outras pessoas no site publicado. Duas opções: (a) manter LocalStorage e aceitar a limitação, deixando claro na apresentação que os dados de exemplo no JSON é que alimentam o catálogo público; ou (b) usar um serviço gratuito de dados (ex.: Firebase ou Supabase), com cerca de 2 a 3 dias a mais de trabalho em E3. A opção (b) deixa a plataforma realmente utilizável pela comunidade.
+- **Decisão técnica (armazenamento dos dados), já tomada:** a equipe escolheu a opção (b), um serviço gratuito de dados: o **Supabase** (Postgres + login por código no e-mail), acessado por uma API em Hono no Cloudflare Workers. Assim, um prestador cadastrado aparece para todas as pessoas que abrirem o site publicado, e o RF-08 (gestão de anúncios) entra na versão publicada. A arquitetura está em [`06_arquitetura_e_modelo_de_dados.md`](06_arquitetura_e_modelo_de_dados.md) e a operação em [`08_operacao_e_manutencao.md`](08_operacao_e_manutencao.md).
 - **Meta de 100 pessoas:** com menos contato presencial, ela depende da divulgação digital (C8). Se a contagem ficar abaixo da referência de 04/12, a equipe deve ampliar a divulgação em vez de marcar novos eventos.
 - **Feriados:** 02/11 (Finados) e 20/11 (Consciência Negra) caem em dias úteis, e as semanas 5 e 7 foram planejadas com um dia a menos.
 - **Datas com a comunidade:** as datas de C4, C6 e C9 devem ser confirmadas com cerca de uma semana de antecedência.

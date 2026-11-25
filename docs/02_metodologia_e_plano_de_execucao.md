@@ -84,4 +84,4 @@ Detalhamento de tarefas, responsáveis e datas em [`07_plano_de_trabalho.md`](07
 | **Resistência digital do prestador autônomo** | Alta | Realização de sessões de cadastro presencial assistido pela equipe, simplificando os campos ao essencial. |
 | **Dificuldade de atingir a meta de 100 pessoas** | Média | Ações de divulgação junto a redes comunitárias, comércios do bairro e canais da UNIFOR. |
 | **Incompatibilidade em navegadores antigos** | Média | Utilização de HTML5/CSS3 padrão sem dependências pesadas de bibliotecas de terceiros. |
-| **Cadastros salvos apenas no navegador (LocalStorage)** | Média | Decisão de armazenamento até 30/10 (ver `docs/06` e `docs/07` §6): manter LocalStorage com catálogo público vindo do JSON, ou adotar serviço gratuito (Firebase/Supabase). |
+| **Perda ou indisponibilidade dos dados (Supabase gratuito pausa por inatividade)** | Média | Os cadastros ficam no Supabase, não no navegador. Um cron diário na API mantém o projeto ativo, e o procedimento de restauração está em [`08_operacao_e_manutencao.md`](08_operacao_e_manutencao.md). |

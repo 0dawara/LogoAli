@@ -8,30 +8,41 @@
 
 ## 1. Visão Geral da Arquitetura Web
 
-A aplicação **Logo Ali** adota uma arquitetura web leve e desacoplada, orientada a padrões abertos e de fácil execução no navegador do usuário:
+A aplicação **Logo Ali** adota uma arquitetura web leve, em três camadas, com poucas dependências e hospedagem gratuita:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                              CAMADA DE CLIENTE                              │
 │                    (Navegador Web / Mobile ou Desktop)                      │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│   [ HTML5 Semântico ]       [ CSS3 Responsivo ]       [ JavaScript ES6+ ]   │
-│   - Header & Nav            - Mobile First            - Manipulação do DOM  │
+│   [ HTML5 Semântico ]       [ CSS3 Responsivo ]       [ Preact (JSX) ]      │
+│   - Header & Nav            - Mobile First            - Telas por hash      │
 │   - Catálogo (Cards)        - Flexbox & CSS Grid      - Filtros e Busca     │
 │   - Form de Cadastro        - Variáveis CSS (Cores)   - Link WhatsApp       │
 └──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
+                                       │  mesma origem: /  (assets) e /api/*
                                        ▼
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                            CAMADA DE PERSISTÊNCIA                           │
+│                     CLOUDFLARE WORKERS (plano gratuito)                     │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│   [ LocalStorage / Mock Data Inicial ]                                      │
-│   - Armazenamento em JSON de categorias, prestadores e serviços             │
-│   - Persistência imediata de novos cadastros sem complexidade de servidor   │
+│   Worker "logo-ali"            service binding        Worker "logo-ali-api" │
+│   - serve os arquivos do   ───────────────────────▶   - API em Hono         │
+│     front pela CDN                                    - valida (shared/)    │
+│   - repassa /api/*                                    - sessão em cookie    │
+│                                                       - cron diário (ping)  │
+└──────────────────────────────────────┬──────────────────────────────────────┘
+                                       │  chave secreta (nunca vai ao navegador)
+                                       ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         SUPABASE (região São Paulo)                         │
+├─────────────────────────────────────────────────────────────────────────────┤
+│   [ Postgres, fechado por RLS ]        [ Auth: código de 6 dígitos no       │
+│   - categorias, bairros                  e-mail, sem senha ]                │
+│   - prestadores, serviços                                                   │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-**Decisão pendente (até 30/10):** com LocalStorage, os cadastros ficam salvos apenas no navegador de quem cadastrou; o catálogo público é alimentado pelos dados de exemplo em JSON. A alternativa é um serviço gratuito de dados (Firebase ou Supabase), com cerca de 2 a 3 dias a mais em E3. Ver [`07_plano_de_trabalho.md`](07_plano_de_trabalho.md) §6.
+**Decisão (opção b do plano de trabalho):** os dados ficam no **Supabase** (Postgres + Auth por código no e-mail), acessado **somente pela API**. O banco é fechado por RLS, sem nenhuma policy: o navegador nunca fala direto com ele, e só a API, com a chave secreta, lê e grava. Assim, um prestador cadastrado aparece para todas as pessoas que abrirem o site. O ambiente é único: o desenvolvimento local usa o mesmo projeto Supabase da publicação. Detalhes de operação em [`08_operacao_e_manutencao.md`](08_operacao_e_manutencao.md).
 
 ---
 
@@ -49,7 +60,7 @@ O modelo de informação organiza-se em três entidades centrais:
 │ cidade: String                       │       │ descricao: String                    │
 │ bairro_base: String                  │       └──────────────────┬───────────────────┘
 │ whatsapp: String                     │                          │
-│ email: String (opcional)             │                          │ 1
+│ email: String (privado)              │                          │ 1
 └──────────────────┬───────────────────┘                          │
                    │ 1                                            │
                    │                                              │
@@ -64,7 +75,8 @@ O modelo de informação organiza-se em três entidades centrais:
 │ descricao: String                                                                   │
 │ regiao_atendimento: String                                                          │
 │ data_criacao: ISODateString                                                         │
-│ status: Enum ("ATIVO", "INATIVO")                                                   │
+│ status: Enum ("ATIVO", "INATIVO", "BLOQUEADO")                                      │
+│ atualizado_em: ISODateString                                                        │
 └─────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -79,7 +91,11 @@ O modelo de informação organiza-se em três entidades centrais:
 * `cidade` (String, Obrigatório): Cidade de residência e atuação (ex.: "Fortaleza").
 * `bairro_base` (String, Obrigatório): Bairro de referência do profissional.
 * `whatsapp` (String, Obrigatório): Número telefônico com DDD (ex.: "85999999999").
-* `email` (String, Opcional): E-mail para contato complementar.
+* `email` (String, Privado): E-mail de login (Supabase Auth). Só aparece no anúncio se `mostrar_email` for verdadeiro.
+* `mostrar_email` (Boolean): Se o e-mail pode ser exibido no anúncio (RF-03). Padrão: falso.
+* `usuario_id` (UUID, Único): Referência ao usuário do Supabase Auth. Nunca é exposto pela API.
+* `aceite_lgpd_em` (DateTime): Momento em que a pessoa aceitou que nome, bairro e WhatsApp fiquem públicos.
+* `criado_em` (DateTime): Registro temporal do cadastro.
 
 ### Entidade: `Categoria`
 * `id` (String, Chave Primária): Identificador da categoria (ex.: "eletrica", "reformas", "aulas", "estetica").
@@ -95,13 +111,14 @@ O modelo de informação organiza-se em três entidades centrais:
 * `descricao` (String, Obrigatório): Texto descritivo com detalhes, experiência e modalidades.
 * `regiao_atendimento` (String, Obrigatório): Bairros ou áreas onde o profissional se desloca.
 * `data_criacao` (DateTime): Registro temporal do cadastro.
-* `status` (String): Controle de exibição no catálogo ("ATIVO" ou "INATIVO"). Usado pela Gestão de Anúncios (RF-08, pós-MVP); no MVP, todo serviço é criado como "ATIVO".
+* `status` (String): Controle de exibição no catálogo. "ATIVO" (no ar), "INATIVO" (pausado pelo dono) ou "BLOQUEADO" (ocultado pela equipe do Logo Ali, e o dono não consegue reverter). Só os "ATIVO" aparecem no catálogo.
+* `atualizado_em` (DateTime): Última edição do anúncio.
 
 ---
 
 ## 4. Mapa de Telas e Fluxo de Navegação
 
-O usuário navega através de três telas/visões essenciais:
+O usuário navega por três telas/visões essenciais, mais três telas da área do prestador (RF-08):
 
 ```
                        ┌─────────────────────────┐
@@ -131,7 +148,13 @@ O usuário navega através de três telas/visões essenciais:
 2. **Tela 2 — Página de Detalhe do Prestador:**
    - Exibe nome do profissional, bairro e cidade, descrição completa e região de atendimento do serviço, e botão de contato direto para o WhatsApp.
 3. **Tela 3 — Formulário de Cadastro:**
-   - Interface passo a passo ou formulário de seção única, com validação de campos obrigatórios e confirmação imediata de publicação.
+   - Formulário de seção única com prévia ao vivo do anúncio, validação de campos obrigatórios e confirmação imediata de publicação. Quem ainda não entrou confirma o e-mail com um código de 6 números antes de publicar.
+4. **Tela 4 — Entrar (RF-08):**
+   - Campo de e-mail e, em seguida, o código de 6 números recebido por e-mail. Sem senha.
+5. **Tela 5 — Meus anúncios (RF-08):**
+   - Lista os anúncios de quem entrou, com o estado de cada um (no ar, pausado ou oculto pela equipe) e as ações Ver, Editar, Pausar/Reativar e Excluir. Também leva a "Novo anúncio" (limite de 10 por prestador), "Editar meus dados" e "Sair".
+6. **Tela 6 — Meu perfil (RF-08):**
+   - Edita os dados do prestador (nome, bairro, WhatsApp e se o e-mail aparece no anúncio).
 
 ---
 
@@ -141,8 +164,10 @@ O usuário navega através de três telas/visões essenciais:
 * **CSS3 Moderno:**
   - Layout da grade de serviços baseado em `display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));`.
   - Paleta de cores com alto contraste para garantir acessibilidade em luz solar (uso em campo).
-* **JavaScript:**
-  - Carregamento assíncrono dos dados e escutas de eventos (`input`, `change`, `click`) para filtragem instantânea sem recarregar a página.
+* **JavaScript com Preact (JSX):**
+  - O front é feito em **Preact + Vite**, com as telas como componentes e rotas por hash (`#inicio`, `#servico-<id>`, `#anunciar`...). Os textos e o visual vêm do protótipo.
+  - O catálogo é carregado uma vez de `GET /api/catalogo` e a filtragem acontece no navegador, instantânea, sem recarregar a página.
+  - A validação de formulários fica em `shared/regras.js`, usada pelo front (feedback imediato) e pela API (autoridade).
   - Formatação da URL de contato:
     ```javascript
     const mensagem = encodeURIComponent(`Olá! Vi seu anúncio "${servico.titulo}" no Logo Ali e gostaria de solicitar um orçamento.`);
