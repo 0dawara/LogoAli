@@ -7,13 +7,17 @@ export class ErroApi extends Error {
   }
 }
 
+// Toda chamada que altera dados leva X-Logo-Ali: a API recusa sem ele (proteção contra CSRF).
 export async function api(caminho, { metodo = "GET", corpo } = {}) {
+  const headers = {};
+  if (metodo !== "GET") headers["X-Logo-Ali"] = "1";
+  if (corpo !== undefined) headers["Content-Type"] = "application/json";
   let resp;
   try {
     resp = await fetch(`/api${caminho}`, {
       method: metodo,
       credentials: "same-origin",
-      headers: corpo === undefined ? undefined : { "Content-Type": "application/json" },
+      headers,
       body: corpo === undefined ? undefined : JSON.stringify(corpo)
     });
   } catch (e) {
@@ -23,24 +27,4 @@ export async function api(caminho, { metodo = "GET", corpo } = {}) {
   const json = await resp.json().catch(() => ({}));
   if (!resp.ok) throw new ErroApi(resp.status, json);
   return json;
-}
-
-// Dica de sessão: só serve para a interface (mostrar "Meus anúncios").
-// Quem decide se há sessão é o servidor.
-const CHAVE_DICA = "logoali:sessao";
-
-export function lerDica() {
-  try {
-    return JSON.parse(localStorage.getItem(CHAVE_DICA)) || null;
-  } catch (e) { return null; }
-}
-
-export function salvarDica({ prestadorId, nome }) {
-  const dica = { prestadorId, nome };
-  try { localStorage.setItem(CHAVE_DICA, JSON.stringify(dica)); } catch (e) { /* sem armazenamento: segue sem dica */ }
-  return dica;
-}
-
-export function limparDica() {
-  try { localStorage.removeItem(CHAVE_DICA); } catch (e) { /* idem */ }
 }

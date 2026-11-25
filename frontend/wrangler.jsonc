@@ -3,6 +3,7 @@
   "name": "logo-ali",
   "compatibility_date": "2026-11-25",
   "main": "./worker.js",
+  "build": { "command": "npm run build" },
   "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] },
   "services": [{ "binding": "API", "service": "logo-ali-api" }]
 }

@@ -1,0 +1,109 @@
+/* Cores do Logo Ali: esquema do QuebraGalho (laranja, grafite e cinza claro).
+   Claro: os tons do QuebraGalho. Escuro: derivado deles (grafite quente, laranja mais claro).
+   Contraste conferido (WCAG AA) nos dois modos: texto 4.5:1 ou mais, borda de campo 3:1 ou mais.
+   O tema segue o aparelho até a pessoa escolher no botão do topo (data-tema="claro" | "escuro").
+   O verde (--zap) só aparece em ações de contato pelo WhatsApp. */
+
+:root {
+  color-scheme: light;
+
+  /* Neutros: cinza claro, cards brancos e tinta grafite */
+  --fundo: #F5F5F5;
+  --superficie: #FFFFFF;
+  --superficie-2: #EFECE9;
+  --linha: #E6E1DC;
+  --borda-campo: #8A847E;
+  --tinta: #252525;
+  --tinta-2: #5F5B57;
+
+  /* Marca: laranja vivo nas áreas de destaque; laranja forte nos botões e links */
+  --marca: #EC6F2D;
+  --marca-tinta: #252525;
+  --acento: #B84A14;
+  --acento-hover: #8F3A10;
+  --acento-tinta: #FFFFFF;
+  --acento-texto: #A9430F;
+  --acento-suave: #FDEBDD;
+  --acento-forte: #8F3A10;
+  --foco: #B84A14;
+
+  /* Contato (WhatsApp), erro e faixa escura */
+  --zap: #1E6B43;
+  --zap-hover: #17553A;
+  --zap-tinta: #FFFFFF;
+  --zap-suave: #E3F3EA;
+  --zap-forte: #1A5E3B;
+  --erro: #A12A1E;
+  --erro-suave: #FBE9E6;
+  --faixa-fundo: #252525;
+  --faixa-tinta: #FFFFFF;
+  --faixa-tinta-2: #CFC8C1;
+
+  --sombra: 0 1px 2px rgb(37 37 37 / .05), 0 8px 24px -12px rgb(37 37 37 / .18);
+}
+
+/* Escuro: escolhido no botão... */
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo: #161514;
+  --superficie: #1F1D1C;
+  --superficie-2: #2A2725;
+  --linha: #383431;
+  --borda-campo: #7D7670;
+  --tinta: #F3F0ED;
+  --tinta-2: #BDB5AE;
+  --marca: #EC6F2D;
+  --marca-tinta: #1F1009;
+  --acento: #F28A52;
+  --acento-hover: #F79D6B;
+  --acento-tinta: #1F1009;
+  --acento-texto: #F59A66;
+  --acento-suave: #3F2416;
+  --acento-forte: #FFC6A3;
+  --foco: #F28A52;
+  --zap: #4CB881;
+  --zap-hover: #63C893;
+  --zap-tinta: #0B1F13;
+  --zap-suave: #163223;
+  --zap-forte: #A8E2BF;
+  --erro: #F28B7F;
+  --erro-suave: #3B1C18;
+  --faixa-fundo: #23201E;
+  --faixa-tinta: #F3F0ED;
+  --faixa-tinta-2: #BDB5AE;
+  --sombra: 0 0 0 1px var(--linha);
+}
+
+/* ...ou vindo do aparelho, enquanto a pessoa não escolheu o claro. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --fundo: #161514;
+    --superficie: #1F1D1C;
+    --superficie-2: #2A2725;
+    --linha: #383431;
+    --borda-campo: #7D7670;
+    --tinta: #F3F0ED;
+    --tinta-2: #BDB5AE;
+    --marca: #EC6F2D;
+    --marca-tinta: #1F1009;
+    --acento: #F28A52;
+    --acento-hover: #F79D6B;
+    --acento-tinta: #1F1009;
+    --acento-texto: #F59A66;
+    --acento-suave: #3F2416;
+    --acento-forte: #FFC6A3;
+    --foco: #F28A52;
+    --zap: #4CB881;
+    --zap-hover: #63C893;
+    --zap-tinta: #0B1F13;
+    --zap-suave: #163223;
+    --zap-forte: #A8E2BF;
+    --erro: #F28B7F;
+    --erro-suave: #3B1C18;
+    --faixa-fundo: #23201E;
+    --faixa-tinta: #F3F0ED;
+    --faixa-tinta-2: #BDB5AE;
+    --sombra: 0 0 0 1px var(--linha);
+  }
+}

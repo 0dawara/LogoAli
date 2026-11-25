@@ -2,46 +2,32 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Logo Ali: encontre prestadores de serviço do seu bairro e fale direto no WhatsApp, sem taxa.">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F9F2">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B100C">
-  <title>Logo Ali | Serviços do seu bairro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Logo Ali: encontre quem faz o serviço no seu bairro e fale direto no WhatsApp, sem taxa.">
+  <meta name="theme-color" content="#F5F5F5">
+  <title>Logo Ali | Quem resolve mora logo ali</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fontes/archivo-variavel.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Aplica o tema escolhido antes de pintar (arquivo externo por causa da Content-Security-Policy). -->
+  <script src="/tema.js"></script>
   <script type="module" src="/src/main.jsx"></script>
 </head>
 <body>
   <!-- HTML estático: a página pinta antes do JS e o Preact substitui tudo no render. -->
   <div id="raiz">
-    <a class="pular" href="#app">Pular para o conteúdo</a>
-
     <header class="topo">
-      <div class="topo-in">
+      <div class="container topo-in">
         <a class="marca" href="#inicio" aria-label="Logo Ali, página inicial">
           <span class="marca-l" aria-hidden="true">L</span>
           <span class="marca-nome">Logo Ali</span>
         </a>
-        <nav aria-label="Principal">
-          <a class="btn btn-sol" href="#anunciar">
-            <span class="so-largo">Cadastrar meu serviço</span>
-            <span class="so-estreito">Cadastrar</span>
-          </a>
-        </nav>
       </div>
     </header>
 
     <main id="app" tabindex="-1">
-      <p class="estado-carregando" role="status">Carregando serviços…</p>
-      <noscript><p class="sem-js">O Logo Ali precisa do JavaScript ligado para mostrar os serviços.</p></noscript>
+      <p class="estado-carregando" role="status">Carregando…</p>
+      <noscript><p class="sem-js">O Logo Ali precisa do JavaScript ligado para funcionar.</p></noscript>
     </main>
-
-    <footer class="rodape">
-      <div class="rodape-in">
-        <p><strong>Logo Ali</strong> é gratuito para quem anuncia e para quem contrata. Valores e prazos são combinados direto com o profissional.</p>
-        <p>Projeto de extensão UNIFOR 2026.2, alinhado aos ODS 8 e 17.</p>
-      </div>
-    </footer>
   </div>
 </body>
 </html>

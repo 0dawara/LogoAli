@@ -1,6 +1,4 @@
-import { useCallback, useContext, useEffect, useState } from "preact/hooks";
-import { api, limparDica } from "./api.js";
-import { Contexto } from "./contexto.js";
+import { useCallback, useEffect, useState } from "preact/hooks";
 
 export function useTitulo(texto) {
   useEffect(() => {
@@ -10,6 +8,8 @@ export function useTitulo(texto) {
 
 const lerHash = () => decodeURIComponent(location.hash.replace(/^#/, ""));
 
+// [hash, irPara]. irPara troca a rota no mesmo render de outras mudanças de estado
+// (ex.: sair da conta), sem passar um instante pela tela antiga.
 export function useHash() {
   const [hash, setHash] = useState(lerHash);
   useEffect(() => {
@@ -17,28 +17,17 @@ export function useHash() {
     window.addEventListener("hashchange", aoMudar);
     return () => window.removeEventListener("hashchange", aoMudar);
   }, []);
-  return hash;
+  const irPara = useCallback((novo) => {
+    history.pushState(null, "", novo);
+    setHash(lerHash());
+  }, []);
+  return [hash, irPara];
 }
 
-// Carrega GET /api/eu. undefined: carregando · null: falhou · objeto: resposta.
-// Sem sessão (401): limpa a dica e manda para #entrar.
-export function useEu() {
-  const { setDica, mostrarAviso } = useContext(Contexto);
-  const [eu, setEu] = useState();
-  const carregar = useCallback(async () => {
-    try {
-      setEu(await api("/eu"));
-    } catch (e) {
-      if (e.status === 401) {
-        limparDica();
-        setDica(null);
-        location.hash = "#entrar";
-      } else {
-        mostrarAviso(e.message);
-        setEu(null);
-      }
-    }
-  }, []);
-  useEffect(() => { carregar(); }, []);
-  return [eu, carregar];
+// Liga uma classe no <body> enquanto a tela estiver aberta (ex.: "tem-barra").
+export function useClasseNoCorpo(classe) {
+  useEffect(() => {
+    document.body.classList.add(classe);
+    return () => document.body.classList.remove(classe);
+  }, [classe]);
 }
