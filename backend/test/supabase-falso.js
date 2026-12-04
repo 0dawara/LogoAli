@@ -25,6 +25,7 @@ export function instalarSupabaseFalso({ url, codigo, usuarios, banco, aoPedirCod
   async function rest(req, endereco) {
     const b = estado.banco;
     const tabela = endereco.pathname.split("/").pop();
+    if (!b[tabela]) return json({ code: "PGRST205", message: `Could not find the table 'public.${tabela}' in the schema cache`, details: null, hint: null }, 404);
     const select = endereco.searchParams.get("select") || "*";
     const filtros = [...endereco.searchParams].filter(([k]) => !["select", "order", "limit", "offset", "columns"].includes(k));
     const passa = (linha) => filtros.every(([col, v]) => !v.startsWith("eq.") || String(linha[col]) === v.slice(3));

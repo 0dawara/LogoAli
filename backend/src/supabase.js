@@ -15,8 +15,14 @@ export const clienteAuth = (env) =>
     auth: { ...opcoes, detectSessionInUrl: false }
   });
 
+// O PostgREST devolve o erro como objeto simples. O Hono só passa instâncias de Error
+// ao onError; o resto escapa e vira um 500 sem JSON (o site mostrava "HTTP 500").
 export function checar({ data, error }) {
-  if (error) throw error;
+  if (error) {
+    throw Object.assign(new Error(`${error.code || "supabase"}: ${error.message}`), {
+      code: error.code, details: error.details, hint: error.hint
+    });
+  }
   return data;
 }
 

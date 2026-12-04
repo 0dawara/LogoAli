@@ -151,6 +151,13 @@ test("código errado não abre sessão", async () => {
   assert.equal(r.headers.get("set-cookie"), null);
 });
 
+test("falha no banco depois do código certo responde 500 em JSON", async () => {
+  delete banco.perfis;
+  const r = await pedir("/auth/verificar", { metodo: "POST", corpo: { email: "ana@exemplo.com", codigo: CODIGO_CERTO } });
+  assert.equal(r.status, 500);
+  assert.equal((await r.json()).erro, "interno");
+});
+
 test("conta nova: só usa o catálogo depois de aceitar os termos", async () => {
   await pedir("/auth/codigo", { metodo: "POST", corpo: { email: "bia@exemplo.com", modo: "criar" } });
   const { cookie, corpo } = await entrarComo("bia@exemplo.com");
