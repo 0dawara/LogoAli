@@ -7,7 +7,7 @@ Complemento do [pitch](../pitch/README.md), com 16 slides focados na solução: 
 | Abertura e proposta | Capa com QR code para o site, a solução em 3 passos, o que é e o que não é |
 | O sistema | Página inicial, criar conta, catálogo, anúncio, link sem conta, anunciar em etapas, publicado, Minha conta, celular nos temas claro e escuro |
 | Como foi feito | Identidade visual, arquitetura e segurança |
-| Fechamento | Pesquisa com quem usou o site (Google Forms, 2 respostas, em gráficos) e encerramento com QR code |
+| Fechamento | [Pesquisa com quem usou o site](../../pesquisa/README.md) (Google Forms, 2 respostas, em gráficos) e encerramento com QR code |
 
 No PPTX, cada slide é uma imagem (texto não editável no PowerPoint); o PDF tem o texto selecionável e a fonte Archivo embutida.
 

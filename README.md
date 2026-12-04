@@ -34,7 +34,7 @@ Muitos trabalhadores informais dependem do "boca a boca" ou de postagens dispers
 1. **Documentação e Discovery:** especificação de requisitos e alinhamento com a comunidade.
 2. **Protótipo e Feedback:** wireframes validados com a comunidade antes da codificação ([`prototipo/`](prototipo/README.md)).
 3. **Desenvolvimento Web:** Preact (front), Hono no Cloudflare Workers (API) e Supabase (banco e login), publicado em <https://logo-ali.logoali.workers.dev/>.
-4. **Validação em Campo:** teste com prestadores locais, medição do impacto (meta: 100 pessoas) e devolutiva com o site publicado.
+4. **Validação em Campo:** teste com prestadores locais, medição do impacto (meta: 100 pessoas) e devolutiva com o site publicado; primeiras respostas em [`docs/pesquisa`](docs/pesquisa/README.md).
 
 > O projeto foi cadastrado no Dreamshaper com o nome original, *Faz o L*. Por isso os documentos-fonte se chamam [`Faz o L.docx`](docs/original/Faz%20o%20L.docx) e [`Faz o L.pdf`](docs/original/Faz%20o%20L.pdf).
 
@@ -106,6 +106,7 @@ Publicação, contas, moderação de anúncios e problemas comuns: [`docs/08_ope
 | [09 · Identidade visual e experiência](docs/09_identidade_visual_e_experiencia.md) | Princípios de UX, cores (esquema do QuebraGalho) com contrastes, tema claro/escuro, tipografia, componentes, fluxos e o que mudou no frontend e na API |
 | [Pitch](docs/apresentacoes/pitch/README.md) | Pitch de 5 minutos: slides Marp, roteiro e exportações em PDF/PPTX |
 | [Apresentação com as telas](docs/apresentacoes/telas/README.md) | O sistema publicado tela a tela (PDF/PPTX) e o script que refaz as capturas |
+| [Pesquisa com usuários](docs/pesquisa/README.md) | Respostas do Google Forms de quem usou o site publicado (dezembro de 2026) e resumo |
 
 ---
 
@@ -130,6 +131,7 @@ Abra <http://localhost:8000> (ou use **Open with Live Server** no VS Code em `pr
 ├── shared/              # Regras de validação usadas pelo front e pela API
 ├── docs/                # Documentação do produto (01 a 09)
 │   ├── original/        # Documento original do projeto no Dreamshaper (Faz o L.docx e .pdf)
+│   ├── pesquisa/        # Respostas da pesquisa com quem usou o site (Google Forms)
 │   └── apresentacoes/   # Pitch (Marp) e apresentação com as telas do sistema
 ├── prototipo/           # Protótipo em HTML, CSS e JS puro (referência de visual e fluxos)
 └── compose.yaml         # Docker Compose: sobe frontend e backend com recarga automática
