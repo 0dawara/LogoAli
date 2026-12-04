@@ -227,7 +227,7 @@ export function App() {
       <footer class="rodape">
         <div class="container rodape-in">
           <p><strong>Logo Ali</strong> é gratuito para quem anuncia e para quem contrata. Valor e prazo você combina direto com o profissional.</p>
-          <p>Projeto de extensão UNIFOR 2026.2 · ODS 8 e 17.</p>
+          <p>Projeto de extensão UNIFOR 2026.2.</p>
           <p><a href="#privacidade">Termos de uso e privacidade</a></p>
         </div>
       </footer>
