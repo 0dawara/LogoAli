@@ -32,6 +32,40 @@ npx @marp-team/marp-cli@latest docs/pitch/pitch.md --theme docs/pitch/themes/log
 
 Sem Node/Chrome, ou pela extensão "Marp for VS Code": adicionar `docs/pitch/themes/logo-ali-claro.css` e `docs/pitch/themes/logo-ali-escuro.css` em `markdown.marp.themes` (settings do VS Code). Depois pôr temporariamente `theme: logo-ali-claro` (ou `theme: logo-ali-escuro`) no front matter de `pitch.md`, exportar pelo menu da extensão e remover essa linha.
 
+## Apresentação com as telas
+
+Versão mais longa, com 19 slides, que mostra o sistema publicado tela a tela: [`apresentacao.pdf`](apresentacao.pdf) e [`apresentacao.pptx`](apresentacao.pptx). O roteiro de fala está nas notas do apresentador do PPTX.
+
+| Bloco | Slides |
+| :--- | :--- |
+| Problema e escuta | Capa, Seu Raimundo e Camila, o que ouvimos da comunidade |
+| Proposta | A solução em 3 passos, o que é e o que não é |
+| O sistema | Página inicial, criar conta, catálogo, anúncio, link sem conta, anunciar em etapas, publicado, Minha conta, celular e tema escuro |
+| Como foi feito | Identidade visual, arquitetura e segurança |
+| Fechamento | Metas de impacto, cronograma e encerramento |
+
+No PPTX, cada slide é uma imagem (texto não editável no PowerPoint); o PDF tem o texto selecionável e a fonte Archivo embutida.
+
+## Telas do sistema
+
+[`telas/`](telas/) guarda capturas reais do site (versão 2), usadas na apresentação com as telas. Prefixo `d-` é computador (1440×900) e `m-` é celular (390×844); `escuro` marca o tema escuro.
+
+| Fluxo | Arquivos |
+| :--- | :--- |
+| Página inicial | `d-landing-hero`, `d-landing-como`, `d-landing-categorias`, `d-landing-confianca`, `d-landing-inteira`, `m-landing` |
+| Criar conta | `d-criar-conta`, `d-codigo`, `d-boas-vindas`, `m-criar-conta`, `m-codigo`, `m-boas-vindas` |
+| Catálogo | `d-catalogo`, `d-catalogo-busca`, `d-catalogo-categoria`, `m-catalogo` |
+| Anúncio | `d-detalhe`, `d-detalhe-bolo`, `m-detalhe`; sem conta: `d-porta`, `m-porta` |
+| Anunciar | `d-anunciar-1`, `d-anunciar-2`, `d-anunciar-3`, `d-anunciar-revisar`, `d-publicado`, `m-anunciar-1` |
+| Minha conta | `d-conta`, `d-conta-dados`, `m-conta` |
+| Tema escuro | `d-escuro-landing`, `d-escuro-entrar`, `d-escuro-catalogo`, `d-escuro-detalhe`, `m-escuro-landing` |
+
+As capturas usam a API local com o Supabase falso (`npm run dev:local`), então nenhum dado real aparece. Para refazer depois de mudar o site, siga os passos no topo de [`capturas.mjs`](capturas.mjs) e rode, na raiz do repositório:
+
+```bash
+node docs/pitch/capturas.mjs
+```
+
 ## Dicas de ensaio
 
 1. Cronometrar o ensaio com o celular; cada bloco deve ficar perto do tempo indicado.
