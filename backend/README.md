@@ -16,7 +16,7 @@ API fina em **Hono** que roda num **Cloudflare Worker** (`logo-ali-api`) e fala 
 | `supabase.js` | Clientes do Supabase (`db` administrativo, `clienteAuth` para o código por e-mail), `checar` e `pingar` |
 | `sessao.js` | Sessão em cookie assinado (`la_sessao`, HMAC) e o middleware `exigirSessao` |
 
-Em `test/`: `api.test.js` (testes de segurança), `supabase-falso.js` (Supabase em memória) e `servidor-local.js` (`npm run dev:local`).
+Em `test/`: `api.test.js` (testes de segurança), `supabase-falso.js` (Supabase em memória) e `servidor-local.js` (`npm run dev:local`). Em `scripts/`: `demo.js` (dados de demonstração no banco real; ver abaixo).
 
 ## Variáveis do `.env`
 
@@ -57,6 +57,17 @@ docker compose run --rm backend npm test  # com Docker, na raiz
 ```
 
 **API local sem Supabase** (para testar o frontend sem mexer no banco de produção): `npm run dev:local`, em `backend/`, sobe a API de verdade em <http://localhost:8787> com o Supabase simulado e os anúncios de exemplo do protótipo. O código de entrada é sempre `123456`. Tudo some ao parar.
+
+**Dados de demonstração** (no banco real, para apresentar o site): `scripts/demo.js` grava no projeto Supabase de produção os 13 prestadores e os anúncios de exemplo do protótipo (`prototipo/dados/catalogo.json`), mais um anúncio ocultado (`BLOQUEADO`); um anúncio entra pausado (`INATIVO`). Os dados passam pelas mesmas validações de `shared/regras.js`. Os e-mails são `demo.prestador01@example.com` a `demo.prestador13@example.com`, já confirmados, então ninguém recebe código. Cada usuário criado leva a marca `user_metadata.demo_logo_ali`, e a remoção apaga só os marcados. Usa `SUPABASE_URL` e `SUPABASE_CHAVE_SECRETA` do `.env`. Em `backend/`:
+
+```bash
+npm run demo:simular                                   # valida e mostra o que seria criado, sem rede
+npm run demo:criar                                     # cria; recusa se já houver dados de demonstração
+npm run demo:criar -- --dono seu.email+demo@gmail.com  # "Seu Raimundo" fica nesse e-mail
+npm run demo:remover                                   # apaga os usuários marcados; perfis, prestadores e anúncios saem em cascata
+```
+
+Com `--dono`, entre com esse e-mail para ver em Minha conta os anúncios pausado e ocultado. O e-mail não pode já ter conta no Logo Ali: use um *alias* (`+demo`). Se algo falhar no meio da criação, o script apaga o que já tinha criado.
 
 ## Endpoints
 

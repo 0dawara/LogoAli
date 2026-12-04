@@ -163,7 +163,7 @@ O usuário navega por três telas/visões essenciais, mais três telas da área 
 6. **Tela 6 — Meu perfil (RF-08):**
    - Edita os dados do prestador (nome, bairro, WhatsApp e se o e-mail aparece no anúncio).
 
-> **Versão 2 (no código, ainda não publicada):** acrescenta uma landing pública, exige conta (nome e e-mail, sem senha) para ver o catálogo e os contatos, divide o cadastro de anúncio em etapas curtas, junta as telas 5 e 6 em **Minha conta** e acrescenta a tela "Seu anúncio está no ar". No banco, entra a entidade `Perfil` (seção 3); na API, as rotas e regras de acesso estão em [`backend/README.md`](../backend/README.md#endpoints). Detalhes em [`09_identidade_visual_e_experiencia.md`](09_identidade_visual_e_experiencia.md) e requisitos em [`05`](05_requisitos_e_historias_de_usuario.md) (RF-09, RF-10, RN-05).
+> **Versão 2 (no ar):** acrescenta uma landing pública, exige conta (nome e e-mail, sem senha) para ver o catálogo e os contatos, divide o cadastro de anúncio em etapas curtas, junta as telas 5 e 6 em **Minha conta** e acrescenta a tela "Seu anúncio está no ar". No banco, entra a entidade `Perfil` (seção 3); na API, as rotas e regras de acesso estão em [`backend/README.md`](../backend/README.md#endpoints). Detalhes em [`09_identidade_visual_e_experiencia.md`](09_identidade_visual_e_experiencia.md) e requisitos em [`05`](05_requisitos_e_historias_de_usuario.md) (RF-09, RF-10, RN-05).
 
 ---
 

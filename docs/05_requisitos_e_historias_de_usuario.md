@@ -23,15 +23,15 @@ Os requisitos da aplicação web **Logo Ali** decorrem diretamente dos objetivos
 | **RF-01** | Cadastro do Prestador | O sistema deve permitir o cadastro de dados do profissional: Nome completo, Nome comercial/fantasia, Cidade e Bairro principal de atuação. | Alta (MVP) |
 | **RF-02** | Cadastro e Publicação de Serviço | O sistema deve permitir que o prestador cadastre um ou múltiplos serviços contendo: Título, Categoria pré-definida, Descrição das atividades e Região de atendimento. | Alta (MVP) |
 | **RF-03** | Configuração de Canais de Contato | O prestador deve informar obrigatoriamente um número de celular com WhatsApp (DDD + 9 dígitos); o e-mail é opcional. | Alta (MVP) |
-| **RF-04** | Catálogo de Serviços | O sistema deve exibir, para quem entrou na conta, uma listagem em formato de cards visuais com os serviços disponíveis, indicando título, categoria, profissional, bairro e botão de ação. *(No site publicado hoje, o catálogo ainda é aberto a todos; ver RN-05.)* | Alta (MVP) |
+| **RF-04** | Catálogo de Serviços | O sistema deve exibir, para quem entrou na conta, uma listagem em formato de cards visuais com os serviços disponíveis, indicando título, categoria, profissional, bairro e botão de ação. | Alta (MVP) |
 | **RF-05** | Mecanismo de Busca e Filtro | O sistema deve disponibilizar filtros combinados: (1) Busca textual por palavra-chave; (2) Seleção por categoria; (3) Filtro por bairro/localização. | Alta (MVP) |
 | **RF-06** | Detalhamento do Serviço | Ao selecionar um card, o sistema deve apresentar página de detalhe com a descrição completa, região de atendimento e canais de contato. | Alta (MVP) |
 | **RF-07** | Ação Rápida via WhatsApp (*Click-to-Chat*) | O sistema deve gerar link direto para o WhatsApp do profissional (`https://wa.me/55...`), preenchendo automaticamente a mensagem inicial de contato. | Alta (MVP) |
-| **RF-08** | Gestão de Anúncios | O prestador deve poder editar dados do serviço ou pausar/remover o anúncio do catálogo. Fora do cronograma de `docs/07`; implementar apenas se houver folga após E3. | Baixa (pós-MVP) |
+| **RF-08** | Gestão de Anúncios | O prestador deve poder editar dados do serviço ou pausar/remover o anúncio do catálogo. Implementado na tela Minha conta. | Baixa (pós-MVP) |
 | **RF-09** | Conta de Usuário | Qualquer pessoa deve poder criar uma conta gratuita com nome, e-mail (confirmado por código de 6 números, sem senha) e bairro, entrar e sair, editar seus dados e excluir a conta com tudo o que ela publicou. | Alta (protótipo v2) |
 | **RF-10** | Página Inicial Informativa | Quem não entrou deve ver uma página que explica o serviço (como funciona, categorias, gratuidade e segurança) e leva a criar conta ou entrar. | Alta (protótipo v2) |
 
-> **RF-09, RF-10 e RN-05** foram definidos no protótipo v2 (novembro de 2026) e já estão no código do frontend e da API, mas ainda não no site publicado. O que muda no frontend e na API está em [`09_identidade_visual_e_experiencia.md`](09_identidade_visual_e_experiencia.md#7-o-que-muda-no-frontend-e-na-api).
+> **RF-09, RF-10 e RN-05** foram definidos no protótipo v2 (novembro de 2026) e estão no site publicado. O que mudou no frontend e na API está em [`09_identidade_visual_e_experiencia.md`](09_identidade_visual_e_experiencia.md#7-o-que-muda-no-frontend-e-na-api).
 
 ---
 

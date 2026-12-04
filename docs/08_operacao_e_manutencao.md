@@ -88,7 +88,7 @@ Se o projeto pausar mesmo assim, abra o painel do Supabase e use **Restore proje
 | O **site abre sem serviços** ou com erro | API ou banco fora do ar | Abrir `/api/saude` no endereço do site. Se não responder `{"ok":true}`, ver os logs do `logo-ali-api` e se o Supabase está pausado |
 | "**Este WhatsApp já está em outro cadastro**" | O número é único: já existe um prestador com ele | A pessoa deve entrar com o e-mail usado no primeiro cadastro |
 | Depois de entrar, o site pede **bairro e aceite dos termos** | Conta antiga (de antes da versão 2) ou que não terminou o cadastro: o perfil ainda não tem os termos aceitos | É esperado: basta preencher uma vez |
-| "**Algo deu errado**" em tudo depois de publicar a versão 2 | A migration `perfis` não foi aplicada | Rodar `npx supabase db push` em `backend/` (seção 2) |
+| "**Algo deu errado**" em tudo depois de publicar a versão 2 | A migration `perfis` não foi aplicada. Nos logs do `logo-ali-api` (Observability) aparece `PGRST205` (tabela não encontrada) | Rodar `npx supabase db push` em `backend/` (seção 2) |
 | O `wrangler deploy` falha com secret faltando | Algum dos 4 segredos não foi cadastrado | Rodar `npx wrangler secret put <NOME>` |
 
 ---
@@ -113,3 +113,5 @@ Se o Gmail bloquear os envios, trocar por um SMTP gratuito como o Brevo (300 e-m
 Os testes usam o mesmo banco da publicação. Ao terminar, apague os usuários de teste em **Supabase → Authentication → Users**. O *cascade* remove os prestadores e os anúncios deles, e o catálogo volta a ficar só com os cadastros reais.
 
 Dica para testar: use *aliases* de um mesmo Gmail (`fulano+teste1@gmail.com`, `fulano+teste2@gmail.com`). O Supabase trata cada um como um usuário diferente, e todos os códigos chegam na mesma caixa.
+
+**Dados de demonstração.** Para apresentar o site com o catálogo cheio, em `backend/`: `npm run demo:criar` grava os prestadores e anúncios de exemplo do protótipo no banco real (`npm run demo:simular` mostra antes o que seria criado, sem gravar). Ao terminar, `npm run demo:remover` apaga só esses cadastros, sem tocar nos reais. Detalhes e a opção `--dono` em [`backend/README.md`](../backend/README.md#como-rodar).

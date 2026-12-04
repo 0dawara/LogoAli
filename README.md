@@ -24,8 +24,6 @@ Muitos trabalhadores informais dependem do "boca a boca" ou de postagens dispers
 - **Minha conta:** editar, pausar e excluir anúncios, corrigir os dados e excluir a conta com tudo o que ela publicou (RF-08, RF-09).
 - **Tema claro e escuro**, com as cores do QuebraGalho.
 
-> O site publicado ainda roda a versão anterior (catálogo aberto, sem landing) até a próxima publicação; o passo a passo está em [`docs/08`](docs/08_operacao_e_manutencao.md#2-publicação-deploy).
-
 **Objetivos de Desenvolvimento Sustentável (ONU):**
 
 - **ODS 8:** Trabalho Digno e Crescimento Econômico
@@ -61,7 +59,7 @@ Muitos trabalhadores informais dependem do "boca a boca" ou de postagens dispers
    | Site (frontend) | <http://localhost:5173> |
    | API (backend) | <http://localhost:8787> (o front a acessa pelo caminho `/api`) |
 
-**Testes** (regras compartilhadas de validação):
+**Testes** (regras compartilhadas e testes de segurança da API, com o Supabase simulado):
 
 ```bash
 docker compose run --rm backend npm test
@@ -101,18 +99,18 @@ Publicação, contas, moderação de anúncios e problemas comuns: [`docs/08_ope
 | [02 · Metodologia e plano de execução](docs/02_metodologia_e_plano_de_execucao.md) | Metodologia ágil em 5 passos, 5 sprints (05/10 a 18/12/2026), metas SMART e riscos |
 | [03 · Público-alvo e necessidades](docs/03_publico_alvo_e_analise_de_necessidades.md) | Beneficiários, meta de 100 pessoas impactadas, dores e síntese da escuta comunitária |
 | [04 · Personas, mapas de empatia e JTBD](docs/04_personas_mapas_de_empatia_e_jtbd.md) | *Prestador Autônomo* e *Contratante Local*, mapas de empatia e Jobs To Be Done |
-| [05 · Requisitos e histórias de usuário](docs/05_requisitos_e_historias_de_usuario.md) | RF-01 a RF-08, RNF-01 a RNF-05, regras de negócio e histórias com critérios BDD |
-| [06 · Arquitetura e modelo de dados](docs/06_arquitetura_e_modelo_de_dados.md) | Arquitetura, modelo de dados (Prestador, Categoria, Serviço), mapa de telas e navegação |
+| [05 · Requisitos e histórias de usuário](docs/05_requisitos_e_historias_de_usuario.md) | RF-01 a RF-10, RNF-01 a RNF-05, regras de negócio (RN-01 a RN-05) e histórias com critérios BDD |
+| [06 · Arquitetura e modelo de dados](docs/06_arquitetura_e_modelo_de_dados.md) | Arquitetura, modelo de dados (Perfil, Prestador, Categoria, Serviço), mapa de telas e navegação |
 | [07 · Plano de trabalho](docs/07_plano_de_trabalho.md) | 10 componentes, 4 contatos com a comunidade, tarefas, datas e marcos |
-| [08 · Operação e manutenção](docs/08_operacao_e_manutencao.md) | Contas (Cloudflare, Supabase, Gmail), publicação, moderação, limites do plano gratuito e limpeza de dados |
-| [09 · Identidade visual e experiência](docs/09_identidade_visual_e_experiencia.md) | Princípios de UX, cores (esquema do QuebraGalho) com contrastes, tema claro/escuro, tipografia, componentes, fluxos e o que muda no frontend |
+| [08 · Operação e manutenção](docs/08_operacao_e_manutencao.md) | Contas (Cloudflare, Supabase, Gmail), publicação, moderação, limites do plano gratuito, limpeza de dados e dados de demonstração |
+| [09 · Identidade visual e experiência](docs/09_identidade_visual_e_experiencia.md) | Princípios de UX, cores (esquema do QuebraGalho) com contrastes, tema claro/escuro, tipografia, componentes, fluxos e o que mudou no frontend e na API |
 | [Pitch](docs/pitch/README.md) | Pitch de 5 minutos: slides Marp, roteiro e exportações em PDF/PPTX |
 
 ---
 
 ## 🧪 Protótipo
 
-Protótipo navegável em [`prototipo/`](prototipo/README.md), em HTML5, CSS3 e JavaScript puro (RNF-04), sem dependências, com os dados salvos no `localStorage`. Desde a versão 2 cobre o produto inteiro com um visual mais leve: landing pública, conta para todo mundo (sem senha, com código no e-mail), catálogo e contatos só para quem entrou, cadastro de anúncio em etapas e Minha conta. É a referência para a próxima rodada do frontend e da API. Cores, tipografia e fluxos estão em [`docs/09`](docs/09_identidade_visual_e_experiencia.md).
+Protótipo navegável em [`prototipo/`](prototipo/README.md), em HTML5, CSS3 e JavaScript puro (RNF-04), sem dependências, com os dados salvos no `localStorage`. Desde a versão 2 cobre o produto inteiro com um visual mais leve: landing pública, conta para todo mundo (sem senha, com código no e-mail), catálogo e contatos só para quem entrou, cadastro de anúncio em etapas e Minha conta. O frontend publicado segue esse protótipo. Cores, tipografia e fluxos estão em [`docs/09`](docs/09_identidade_visual_e_experiencia.md).
 
 ```bash
 cd prototipo && python3 -m http.server 8000

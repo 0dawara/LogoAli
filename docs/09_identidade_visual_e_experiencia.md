@@ -4,7 +4,7 @@
 > **Base no Documento:** personas de [`04_personas_mapas_de_empatia_e_jtbd.md`](04_personas_mapas_de_empatia_e_jtbd.md), requisitos de [`05_requisitos_e_historias_de_usuario.md`](05_requisitos_e_historias_de_usuario.md) e telas de [`06_arquitetura_e_modelo_de_dados.md`](06_arquitetura_e_modelo_de_dados.md)  
 > **Disciplina:** Atividade de Extensão Presencial 2026.2 (UNIFOR / Dreamshaper)  
 
-Referência de cores, tipografia, componentes e fluxos do Logo Ali, definida na versão 2 do [protótipo](../prototipo/README.md) (novembro de 2026). A landing e as telas de conta foram inspiradas no protótipo do TrocaTroca.ai, outro projeto da equipe. O site publicado ainda usa o visual e as regras anteriores; a seção 7 lista o que muda no frontend e na API quando eles forem atualizados.
+Referência de cores, tipografia, componentes e fluxos do Logo Ali, definida na versão 2 do [protótipo](../prototipo/README.md) (novembro de 2026). A landing e as telas de conta foram inspiradas no protótipo do TrocaTroca.ai, outro projeto da equipe. O site publicado segue esta referência desde a versão 2; a seção 7 registra o que mudou no frontend e na API.
 
 ---
 
@@ -144,7 +144,7 @@ O "L" branco do logotipo sobre o laranja vivo fica abaixo de 4,5:1, como no Queb
 
 ## 7. O que muda no frontend e na API
 
-**Situação (26/11/2026):** feito no código e testado localmente (testes da API e frontend contra a API local com Supabase simulado). **Falta publicar**: aplicar a migration `perfis` no Supabase **antes** do push na `main` (passo a passo em [`08_operacao_e_manutencao.md`](08_operacao_e_manutencao.md#2-publicação-deploy)). O login por código no e-mail continua o mesmo; muda quem precisa entrar e o que cada um vê.
+**Situação:** publicado. Antes da publicação, tudo foi testado com os testes da API e com o frontend contra a API local com Supabase simulado. O login por código no e-mail continua o mesmo; muda quem precisa entrar e o que cada um vê.
 
 **Frontend (`frontend/`, Preact):**
 
