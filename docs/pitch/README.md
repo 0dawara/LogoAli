@@ -34,15 +34,14 @@ Sem Node/Chrome, ou pela extensão "Marp for VS Code": adicionar `docs/pitch/the
 
 ## Apresentação com as telas
 
-Versão mais longa, com 19 slides, que mostra o sistema publicado tela a tela: [`apresentacao.pdf`](apresentacao.pdf) e [`apresentacao.pptx`](apresentacao.pptx). O roteiro de fala está nas notas do apresentador do PPTX.
+Complemento do pitch, com 16 slides focados na solução: mostra o sistema publicado tela a tela. O problema, a escuta da comunidade, as metas e o cronograma ficam no pitch. Arquivos: [`apresentacao.pdf`](apresentacao.pdf) e [`apresentacao.pptx`](apresentacao.pptx). O roteiro de fala está nas notas do apresentador do PPTX.
 
 | Bloco | Slides |
 | :--- | :--- |
-| Problema e escuta | Capa, Seu Raimundo e Camila, o que ouvimos da comunidade |
-| Proposta | A solução em 3 passos, o que é e o que não é |
-| O sistema | Página inicial, criar conta, catálogo, anúncio, link sem conta, anunciar em etapas, publicado, Minha conta, celular e tema escuro |
+| Abertura e proposta | Capa com QR code para o site, a solução em 3 passos, o que é e o que não é |
+| O sistema | Página inicial, criar conta, catálogo, anúncio, link sem conta, anunciar em etapas, publicado, Minha conta, celular nos temas claro e escuro |
 | Como foi feito | Identidade visual, arquitetura e segurança |
-| Fechamento | Metas de impacto, cronograma e encerramento |
+| Fechamento | Pesquisa com quem usou o site (Google Forms, 2 respostas, em gráficos) e encerramento com QR code |
 
 No PPTX, cada slide é uma imagem (texto não editável no PowerPoint); o PDF tem o texto selecionável e a fonte Archivo embutida.
 
@@ -58,7 +57,7 @@ No PPTX, cada slide é uma imagem (texto não editável no PowerPoint); o PDF te
 | Anúncio | `d-detalhe`, `d-detalhe-bolo`, `m-detalhe`; sem conta: `d-porta`, `m-porta` |
 | Anunciar | `d-anunciar-1`, `d-anunciar-2`, `d-anunciar-3`, `d-anunciar-revisar`, `d-publicado`, `m-anunciar-1` |
 | Minha conta | `d-conta`, `d-conta-dados`, `m-conta` |
-| Tema escuro | `d-escuro-landing`, `d-escuro-entrar`, `d-escuro-catalogo`, `d-escuro-detalhe`, `m-escuro-landing` |
+| Tema escuro | `d-escuro-landing`, `d-escuro-entrar`, `d-escuro-catalogo`, `d-escuro-detalhe`, `m-escuro-landing`, `m-escuro-catalogo`, `m-escuro-detalhe`, `m-escuro-anunciar-1` |
 
 As capturas usam a API local com o Supabase falso (`npm run dev:local`), então nenhum dado real aparece. Para refazer depois de mudar o site, siga os passos no topo de [`capturas.mjs`](capturas.mjs) e rode, na raiz do repositório:
 

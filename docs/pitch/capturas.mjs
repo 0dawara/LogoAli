@@ -183,6 +183,15 @@ async function entrarComConta(p, { nome, email, quer = "encontrar", bairro = "Me
   const p = await ctx.newPage();
   await ir(p, "");
   await foto(p, "m-escuro-landing");
+  const seguir = await entrarComConta(p, { nome: "Joana", email: "joana@exemplo.com", quer: "encontrar", bairro: "Montese" });
+  await seguir();
+  await ir(p, "#servicos");
+  await foto(p, "m-escuro-catalogo");
+  await ir(p, "#servico-" + SERV1);
+  await foto(p, "m-escuro-detalhe");
+  await ir(p, "#anunciar");
+  await p.waitForSelector("#titulo");
+  await foto(p, "m-escuro-anunciar-1");
   await ctx.close();
 }
 await browser.close();
