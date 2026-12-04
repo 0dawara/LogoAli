@@ -1,7 +1,7 @@
 # 01 — Visão, Escopo e Project Model Canvas (PM Canvas): Logo Ali
 
 > **Equipe do Projeto:** Jonathas Dantas Limeira, Levi Aguiar de Castro Ferreira, Thiago Leal Menezes  
-> **Base no Documento:** Seção 1 (*Projeto de Extensão*), Seção 3 (*Definição do Projeto*) e Seção 4 (*Objetivos*) do `Faz o L.docx` / `Faz o L.pdf`  
+> **Base no Documento:** Seção 1 (*Projeto de Extensão*), Seção 3 (*Definição do Projeto*) e Seção 4 (*Objetivos*) do [`Faz o L.docx`](original/Faz%20o%20L.docx) / [`Faz o L.pdf`](original/Faz%20o%20L.pdf)  
 > **Disciplina:** Atividade de Extensão Presencial 2026.2 (UNIFOR / Dreamshaper)  
 
 ---

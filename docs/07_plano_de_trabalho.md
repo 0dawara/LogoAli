@@ -1,7 +1,7 @@
 # 07 — Plano de Trabalho: Logo Ali
 
 > **Equipe do Projeto:** Jonathas Dantas Limeira, Levi Aguiar de Castro Ferreira, Thiago Leal Menezes
-> **Base no Documento:** Seção 7 (*Metodologia*), Seção 8 (*Planejamento do Projeto*) e Seção 5 (*Comunidade*) do `Faz o L.docx` / `Faz o L.pdf`, com a metodologia de [`02_metodologia_e_plano_de_execucao.md`](02_metodologia_e_plano_de_execucao.md)
+> **Base no Documento:** Seção 7 (*Metodologia*), Seção 8 (*Planejamento do Projeto*) e Seção 5 (*Comunidade*) do [`Faz o L.docx`](original/Faz%20o%20L.docx) / [`Faz o L.pdf`](original/Faz%20o%20L.pdf), com a metodologia de [`02_metodologia_e_plano_de_execucao.md`](02_metodologia_e_plano_de_execucao.md)
 > **Período de execução:** 05/10/2026 a 18/12/2026 (11 semanas)
 > **Diretriz:** foco no desenvolvimento da plataforma, com contato com a comunidade reduzido a poucos momentos curtos e objetivos. O resultado final deve ser **um site funcionando e publicado**.
 

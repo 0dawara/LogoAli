@@ -36,7 +36,7 @@ Muitos trabalhadores informais dependem do "boca a boca" ou de postagens dispers
 3. **Desenvolvimento Web:** Preact (front), Hono no Cloudflare Workers (API) e Supabase (banco e login), publicado em <https://logo-ali.logoali.workers.dev/>.
 4. **Validação em Campo:** teste com prestadores locais, medição do impacto (meta: 100 pessoas) e devolutiva com o site publicado.
 
-> O projeto foi cadastrado no Dreamshaper com o nome original, *Faz o L*. Por isso os documentos-fonte se chamam [`Faz o L.docx`](Faz%20o%20L.docx) e [`Faz o L.pdf`](Faz%20o%20L.pdf).
+> O projeto foi cadastrado no Dreamshaper com o nome original, *Faz o L*. Por isso os documentos-fonte se chamam [`Faz o L.docx`](docs/original/Faz%20o%20L.docx) e [`Faz o L.pdf`](docs/original/Faz%20o%20L.pdf).
 
 ---
 
@@ -104,7 +104,8 @@ Publicação, contas, moderação de anúncios e problemas comuns: [`docs/08_ope
 | [07 · Plano de trabalho](docs/07_plano_de_trabalho.md) | 10 componentes, 4 contatos com a comunidade, tarefas, datas e marcos |
 | [08 · Operação e manutenção](docs/08_operacao_e_manutencao.md) | Contas (Cloudflare, Supabase, Gmail), publicação, moderação, limites do plano gratuito, limpeza de dados e dados de demonstração |
 | [09 · Identidade visual e experiência](docs/09_identidade_visual_e_experiencia.md) | Princípios de UX, cores (esquema do QuebraGalho) com contrastes, tema claro/escuro, tipografia, componentes, fluxos e o que mudou no frontend e na API |
-| [Pitch](docs/pitch/README.md) | Pitch de 5 minutos: slides Marp, roteiro e exportações em PDF/PPTX |
+| [Pitch](docs/apresentacoes/pitch/README.md) | Pitch de 5 minutos: slides Marp, roteiro e exportações em PDF/PPTX |
+| [Apresentação com as telas](docs/apresentacoes/telas/README.md) | O sistema publicado tela a tela (PDF/PPTX) e o script que refaz as capturas |
 
 ---
 
@@ -124,14 +125,14 @@ Abra <http://localhost:8000> (ou use **Open with Live Server** no VS Code em `pr
 
 ```text
 .
-├── frontend/          # Interface Preact + Vite
-├── backend/           # API Hono + migrations do Supabase (supabase/)
-├── shared/            # Regras de validação usadas pelo front e pela API
-├── docs/              # Documentação do produto (01 a 09) e pitch/
-├── prototipo/         # Protótipo em HTML, CSS e JS puro (referência de visual e fluxos)
-├── compose.yaml       # Docker Compose: sobe frontend e backend com recarga automática
-├── Faz o L.docx       # Documento original do projeto (Dreamshaper)
-└── Faz o L.pdf        # Versão em PDF do documento original
+├── frontend/            # Interface Preact + Vite
+├── backend/             # API Hono + migrations do Supabase (supabase/)
+├── shared/              # Regras de validação usadas pelo front e pela API
+├── docs/                # Documentação do produto (01 a 09)
+│   ├── original/        # Documento original do projeto no Dreamshaper (Faz o L.docx e .pdf)
+│   └── apresentacoes/   # Pitch (Marp) e apresentação com as telas do sistema
+├── prototipo/           # Protótipo em HTML, CSS e JS puro (referência de visual e fluxos)
+└── compose.yaml         # Docker Compose: sobe frontend e backend com recarga automática
 ```
 
 ---

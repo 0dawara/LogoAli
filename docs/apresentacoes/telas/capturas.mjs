@@ -1,11 +1,11 @@
 /*
- * Captura as telas reais do Logo Ali para a apresentação (docs/pitch/telas).
+ * Captura as telas reais do Logo Ali para a apresentação (docs/apresentacoes/telas/capturas).
  *
  * Roda contra o site local com a API e o Supabase falso (nenhum dado real):
  *   1. cd backend && npm run dev:local      (API em :8787, código de entrada 123456)
  *   2. cd frontend && npm run dev           (site em :5173)
  *   3. npm install -g playwright && npx playwright install chromium   (uma vez)
- *   4. node docs/pitch/capturas.mjs         (na raiz do repositório)
+ *   4. node docs/apresentacoes/telas/capturas.mjs         (na raiz do repositório)
  *
  * Reinicie a API local antes de rodar de novo: as contas criadas aqui ficam na memória dela.
  * Prefixo d- = computador (1440×900), m- = celular (390×844).
@@ -18,7 +18,7 @@ import { mkdirSync } from "node:fs";
 const { chromium } = require("playwright");
 
 const BASE = "http://localhost:5173/";
-const OUT = process.argv[2] ?? fileURLToPath(new URL("./telas", import.meta.url));
+const OUT = process.argv[2] ?? fileURLToPath(new URL("./capturas", import.meta.url));
 mkdirSync(OUT, { recursive: true });
 const SERV1 = "00000000-0000-4000-8000-c00000000001";
 

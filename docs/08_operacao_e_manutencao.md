@@ -1,7 +1,7 @@
 # 08 — Operação e Manutenção: Logo Ali
 
 > **Equipe do Projeto:** Jonathas Dantas Limeira, Levi Aguiar de Castro Ferreira, Thiago Leal Menezes  
-> **Base no Documento:** Seção 3 (*Definição do Projeto*) e Seção 8 (*Planejamento do Projeto*) do `Faz o L.docx` / `Faz o L.pdf`, com a arquitetura de [`06_arquitetura_e_modelo_de_dados.md`](06_arquitetura_e_modelo_de_dados.md)  
+> **Base no Documento:** Seção 3 (*Definição do Projeto*) e Seção 8 (*Planejamento do Projeto*) do [`Faz o L.docx`](original/Faz%20o%20L.docx) / [`Faz o L.pdf`](original/Faz%20o%20L.pdf), com a arquitetura de [`06_arquitetura_e_modelo_de_dados.md`](06_arquitetura_e_modelo_de_dados.md)  
 > **Disciplina:** Atividade de Extensão Presencial 2026.2 (UNIFOR / Dreamshaper)  
 
 Guia para quem vai manter o Logo Ali no ar: onde estão as contas, como publicar, como moderar e o que fazer quando algo dá errado. Os detalhes de código estão em [`backend/README.md`](../backend/README.md) e [`frontend/README.md`](../frontend/README.md).

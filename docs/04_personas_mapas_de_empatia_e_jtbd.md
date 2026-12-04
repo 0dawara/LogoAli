@@ -1,7 +1,7 @@
 # 04 — Personas, Mapas de Empatia e Jobs To Be Done (JTBD): Logo Ali
 
 > **Equipe do Projeto:** Jonathas Dantas Limeira, Levi Aguiar de Castro Ferreira, Thiago Leal Menezes  
-> **Base no Documento:** Desdobramento de Discovery das Seções 5 e 6 do `Faz o L.docx` / `Faz o L.pdf`  
+> **Base no Documento:** Desdobramento de Discovery das Seções 5 e 6 do [`Faz o L.docx`](original/Faz%20o%20L.docx) / [`Faz o L.pdf`](original/Faz%20o%20L.pdf)  
 > **Disciplina:** Atividade de Extensão Presencial 2026.2 (UNIFOR / Dreamshaper)  
 
 ---
