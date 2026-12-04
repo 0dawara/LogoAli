@@ -1,15 +1,19 @@
 # Apresentação com as telas — Logo Ali
 
-Complemento do [pitch](../pitch/README.md), com 16 slides focados na solução: mostra o sistema publicado tela a tela. O problema, a escuta da comunidade, as metas e o cronograma ficam no pitch. Arquivos: [`apresentacao.pdf`](apresentacao.pdf) e [`apresentacao.pptx`](apresentacao.pptx). O roteiro de fala está nas notas do apresentador do PPTX.
+Complemento do [pitch](../pitch/README.md), com 17 slides focados na solução: mostra o sistema publicado tela a tela. O problema, a escuta da comunidade, as metas e o cronograma ficam no pitch. Arquivos: [`apresentacao.pdf`](apresentacao.pdf) e [`apresentacao.pptx`](apresentacao.pptx). O roteiro de fala está nas notas do apresentador do PPTX.
 
 | Bloco | Slides |
 | :--- | :--- |
 | Abertura e proposta | Capa com QR code para o site, a solução em 3 passos, o que é e o que não é |
 | O sistema | Página inicial, criar conta, catálogo, anúncio, link sem conta, anunciar em etapas, publicado, Minha conta, celular nos temas claro e escuro |
 | Como foi feito | Identidade visual, arquitetura e segurança |
-| Fechamento | [Pesquisa com quem usou o site](../../pesquisa/README.md) (Google Forms, 2 respostas, em gráficos) e encerramento com QR code |
+| Fechamento | Testes com usuários (fotos e quem respondeu), [pesquisa com quem usou o site](../../pesquisa/README.md) (Google Forms, 5 respostas, em gráficos) e encerramento com QR code |
 
 No PPTX, cada slide é uma imagem (texto não editável no PowerPoint); o PDF tem o texto selecionável e a fonte Archivo embutida.
+
+## Fotos dos testes
+
+[`fotos/`](fotos/) guarda as fotos dos testes com usuários, como vieram do WhatsApp. Na apresentação, as duas fotos do celular (`17.33.59` e `17.34.00`) aparecem espelhadas de volta, porque foram gravadas com a câmera frontal e o texto da tela saía invertido.
 
 ## Capturas do sistema
 
