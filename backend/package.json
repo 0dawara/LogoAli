@@ -6,7 +6,10 @@
     "dev": "wrangler dev --ip 0.0.0.0 --port 8787",
     "deploy": "wrangler deploy",
     "test": "node --test \"../shared/**/*.test.js\" \"test/**/*.test.js\"",
-    "dev:local": "node test/servidor-local.js"
+    "dev:local": "node test/servidor-local.js",
+    "demo:criar": "node --env-file=.env scripts/demo.js",
+    "demo:remover": "node --env-file=.env scripts/demo.js --remover",
+    "demo:simular": "node scripts/demo.js --simular"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
